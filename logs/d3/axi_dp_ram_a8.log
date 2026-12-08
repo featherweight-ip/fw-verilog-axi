@@ -1,0 +1,105 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/python/export.envrc
+Warning: multiple conflicting drivers for axi_dp_ram.\i [31]:
+    port Q[31] of cell $driver$i_1 ($dff)
+    port Q[31] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [30]:
+    port Q[30] of cell $driver$i_1 ($dff)
+    port Q[30] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [29]:
+    port Q[29] of cell $driver$i_1 ($dff)
+    port Q[29] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [28]:
+    port Q[28] of cell $driver$i_1 ($dff)
+    port Q[28] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [27]:
+    port Q[27] of cell $driver$i_1 ($dff)
+    port Q[27] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [26]:
+    port Q[26] of cell $driver$i_1 ($dff)
+    port Q[26] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [25]:
+    port Q[25] of cell $driver$i_1 ($dff)
+    port Q[25] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [24]:
+    port Q[24] of cell $driver$i_1 ($dff)
+    port Q[24] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [23]:
+    port Q[23] of cell $driver$i_1 ($dff)
+    port Q[23] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [22]:
+    port Q[22] of cell $driver$i_1 ($dff)
+    port Q[22] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [21]:
+    port Q[21] of cell $driver$i_1 ($dff)
+    port Q[21] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [20]:
+    port Q[20] of cell $driver$i_1 ($dff)
+    port Q[20] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [19]:
+    port Q[19] of cell $driver$i_1 ($dff)
+    port Q[19] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [18]:
+    port Q[18] of cell $driver$i_1 ($dff)
+    port Q[18] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [17]:
+    port Q[17] of cell $driver$i_1 ($dff)
+    port Q[17] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [16]:
+    port Q[16] of cell $driver$i_1 ($dff)
+    port Q[16] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [15]:
+    port Q[15] of cell $driver$i_1 ($dff)
+    port Q[15] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [14]:
+    port Q[14] of cell $driver$i_1 ($dff)
+    port Q[14] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [13]:
+    port Q[13] of cell $driver$i_1 ($dff)
+    port Q[13] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [12]:
+    port Q[12] of cell $driver$i_1 ($dff)
+    port Q[12] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [11]:
+    port Q[11] of cell $driver$i_1 ($dff)
+    port Q[11] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [10]:
+    port Q[10] of cell $driver$i_1 ($dff)
+    port Q[10] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [9]:
+    port Q[9] of cell $driver$i_1 ($dff)
+    port Q[9] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [8]:
+    port Q[8] of cell $driver$i_1 ($dff)
+    port Q[8] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [7]:
+    port Q[7] of cell $driver$i_1 ($dff)
+    port Q[7] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [6]:
+    port Q[6] of cell $driver$i_1 ($dff)
+    port Q[6] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [5]:
+    port Q[5] of cell $driver$i_1 ($dff)
+    port Q[5] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [4]:
+    port Q[4] of cell $driver$i_1 ($dff)
+    port Q[4] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [3]:
+    port Q[3] of cell $driver$i_1 ($dff)
+    port Q[3] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [2]:
+    port Q[2] of cell $driver$i_1 ($dff)
+    port Q[2] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [1]:
+    port Q[1] of cell $driver$i_1 ($dff)
+    port Q[1] of cell $driver$i ($dff)
+Warning: multiple conflicting drivers for axi_dp_ram.\i [0]:
+    port Q[0] of cell $driver$i_1 ($dff)
+    port Q[0] of cell $driver$i ($dff)

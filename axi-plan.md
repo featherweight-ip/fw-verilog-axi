@@ -47,7 +47,7 @@ AXI4-Stream kit (its step E2a).
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
-| D3 | Timing reports on more tops | todo |
+| D3 | Timing reports on more tops | done: fw-hdl 0007730; 8 tops with reports, axi_adapter/axi_dp_ram recorded reasons (§9) |
 | D4 | Before/after: re-run the dataset with the kits; measured version of the "What this would have changed" table | todo |
 | X1 | Write-up, doc updates in fw-hdl-analysis and fw-proto-axi, hand-back | todo |
 
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** D3 (timing on more tops: `ref_reports.sh`; slices at REG_TYPE 2 can now be entries `axi_register_t2`/`axil_register_t2`). K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
+**Resume here:** K1 sign-off asked of the owner (K2, D1-D3 done). On the answer: K3 (§4 K3), following the owner's choices; record them in §6.
 
 ## §1 Ground rules for the runner
 
@@ -565,3 +565,31 @@ attribution (follow-ups 1 and 2).
   counts unchanged. axi_dma_unaligned: identical counts and register total (112) to default -
   the unaligned path adds combinational shift logic, no new register shapes (guess; not
   inspected).
+
+### D3 (done)
+
+- fw-hdl 0007730. `ref_reports.sh` takes optional `GPARAMS` (extra `read_slang` options).
+  Reports gzipped under `dataset/ips/verilog-axi/reports/<entry>/`, provenance in
+  `reports/PROVENANCE.md`; records re-surveyed (labelling unchanged). Run logs `logs/d3/`
+  (driver `logs/d3/run.sh <name> <top> [gparams]`).
+- RAMs at default ADDR_WIDTH=16 fail (slang unroll limit 4000 on the init loop; 16K words as
+  flops is impractical anyway): new entries `axi_ram_a8`, `axil_ram_a8` (ADDR_WIDTH=8).
+- `axi_crossbar` elaborates with `--ignore-initial` (closes the D3 investigation for it).
+  `axi_adapter`: "unsynthesizable feature", also with `--ignore-initial` and M_DATA_WIDTH=64;
+  left for fw-hdl-analysis (owner follow-up 5). `axi_dp_ram`: two clocks; yosys leaves the
+  memory as a behavioural array that OpenSTA cannot parse; not pursued.
+
+| Top (entry) | Flops | Area um2 | WNS ps (10 ns) | Worst paths start at |
+|---|---|---|---|---|
+| axi_dma (A1) | 4329 | 166835 | -37560 | (see §9 A1) |
+| axi_cdma | 1843 | 71718 | -25387 | `out_fifo_rd_ptr_reg` (output FIFO read pointer, unbuffered fanout) |
+| axi_fifo | 2768 | 103259 | -9144 | `axi_fifo_rd_inst.rd_addr_reg` (FIFO RAM read address) |
+| axi_ram_a8 | 2162 | 83305 | -14164 | `read_addr_reg` (RAM read address -> 64-word mux) |
+| axil_ram_a8 | 2084 | 80022 | 0 | input `s_axil_araddr` (min period 2.6 ns met) |
+| axi_crossbar | 1940 | 98019 | 0 | `r_arb_inst.grant_encoded_reg` (read arbiter grant) |
+| axi_register_t2 | 471 | 16936 | 0 | input `m_axi_arready` (skid ready path) |
+| axil_register_t2 | 299 | 10804 | 0 | input `m_axil_wready` |
+| axil_reg_if | 143 | 4765 | 0 | `reg_rd_ack` |
+
+Large negative slack is unbuffered high fanout from a few pointer/address registers (no
+resizing in the recipe), as on axi_dma.

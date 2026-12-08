@@ -1,0 +1,11 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/python/export.envrc
+../../ivpm-cache/verilog-axi/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53/rtl/axi_crossbar_addr.v:292: Warning: shift count of '32'd2' overflows 2-bit operand [-Wshift-count-overflow]
+../../ivpm-cache/verilog-axi/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53/rtl/axi_crossbar_addr.v:292: Warning: shift count of '32'd2' overflows 2-bit operand [-Wshift-count-overflow]
