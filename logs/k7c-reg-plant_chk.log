@@ -1,0 +1,23 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+[tb2] error: read @1b3c id 4 beat 0 lane 2: 0b, expected 0a
+[tb0] error: read @1dec id 0 beat 1 lane 3: 26, expected 27
+[tb1] error: read @117b id 0 beat 0 lane 3: cd, expected cc
+[axi_register] pin checker failures by REG_TYPE (s/m): 0 52/52 1 142/142 2 54/54
+[axi_register] rules on dut.s0_abs: 0 failures, 331 rule instances
+[axi_register] rules on dut.s1_abs: 0 failures, 340 rule instances
+[axi_register] rules on dut.s2_abs: 0 failures, 337 rule instances
+[axi_register] rules on dut.m0_abs: 0 failures, 331 rule instances
+[axi_register] rules on dut.m1_abs: 0 failures, 340 rule instances
+[axi_register] rules on dut.m2_abs: 0 failures, 337 rule instances
+[axi_register] checks=423 errors=499
+[43905000] %Fatal: axi_register_tb.sv:73: Assertion failed in axi_register_tb.unnamedblk1: [axi_register] FAIL (499 errors)
+%Error: /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_register/axi_register_tb.sv:73: Verilog $stop
+Aborting...

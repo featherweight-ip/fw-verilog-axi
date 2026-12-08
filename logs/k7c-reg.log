@@ -1,0 +1,683 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+>> [1] Task fw.proto.axi.ip.axi-register-rtl
+<< [1] Task fw.proto.axi.ip.axi-register-rtl 3.41mS
+>> [1] Task fw.proto.axi.ip.axi-register-tb
+<< [1] Task fw.proto.axi.ip.axi-register-tb 3.07mS
+>> [1] Task fw.proto.axi.ip.axi-register-gen-img
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:19:11
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:20:11
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:21:11
+  W fw.proto.axi.ip.axi-register-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:29:11
+  W fw.proto.axi.ip.axi-register-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:30:11
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:19:11
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:20:11
+  W fw.proto.axi.ip.axi-register-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:21:11
+  W fw.proto.axi.ip.axi-register-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:29:11
+  W fw.proto.axi.ip.axi-register-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:30:11
+<< [1] Task fw.proto.axi.ip.axi-register-gen-img 18.60s
+>> [1] Task fw.proto.axi.ip.axi-register-gen
+<< [1] Task fw.proto.axi.ip.axi-register-gen 9.78mS
+>> [1] Task fw.proto.axi.ip.axi-register-emitted
+<< [1] Task fw.proto.axi.ip.axi-register-emitted 1.01mS
+>> [1] Task fw.proto.axi.ip.axi-register-img
+>> [2] Task fw.proto.axi.ip.axi-register-netlist
+netlist: PASS (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.axi-register-gen/reg_sys.sv matches /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_register/reg_sys_ref.sv)
+<< [2] Task fw.proto.axi.ip.axi-register-netlist 6.86mS
+>> [2] Task fw.proto.axi.ip.axi-register-synth
+Warning: Resizing cell port reg_sys.r2.m_axi_ruser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r2.m_axi_buser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r2.s_axi_aruser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r2.s_axi_wuser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r2.s_axi_awuser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r1.m_axi_ruser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r1.m_axi_buser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r1.s_axi_aruser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r1.s_axi_wuser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r1.s_axi_awuser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r0.m_axi_ruser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r0.m_axi_buser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r0.s_axi_aruser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r0.s_axi_wuser from 32 bits to 1 bits.
+Warning: Resizing cell port reg_sys.r0.s_axi_awuser from 32 bits to 1 bits.
+synth reg_sys: PASS (log /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.axi-register-synth/yosys.log)
+<< [2] Task fw.proto.axi.ip.axi-register-synth 552.26mS
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:19:11
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:20:11
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:21:11
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:546:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:588:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:630:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:672:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:714:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [PINMISSING] Instance has missing pin: 
+'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-register-gen/reg_top_sim.sv:756:102
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:19:11
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:20:11
+  W fw.proto.axi.ip.axi-register-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+register/./reg_rtl.svh:21:11
+<< [1] Task fw.proto.axi.ip.axi-register-img 27.65s
+>> [1] Task fw.proto.axi.ip.axi-register-run
+<< [1] Task fw.proto.axi.ip.axi-register-run 137.21mS
+>> [1] Task fw.proto.axi.ip.axi-register
+<< [1] Task fw.proto.axi.ip.axi-register 0.68mS
+╭───── Task Summary (Total: 30 | Up-to-date: 20 | Done: 8 | Warnings: 2) ──────╮
+│ D fw.proto.axi.ip.axi-register-rtl 3.41ms                                    │
+│ D fw.proto.axi.ip.axi-register-tb 3.07ms                                     │
+│ W fw.proto.axi.ip.axi-register-gen-img 18.60s                                │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'count' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'n' generates 32 bits.                                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'evals' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./s… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [IGNOREDRETURN] Ignoring return value of non-void function (IEEE        │
+│ 1800-2023 13.4.1)                                                            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [IGNOREDRETURN] Ignoring return value of non-void function (IEEE        │
+│ 1800-2023 13.4.1)                                                            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'count' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'n' generates 32 bits.                                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'evals' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./s… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [IGNOREDRETURN] Ignoring return value of non-void function (IEEE        │
+│ 1800-2023 13.4.1)                                                            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [IGNOREDRETURN] Ignoring return value of non-void function (IEEE        │
+│ 1800-2023 13.4.1)                                                            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│ D fw.proto.axi.ip.axi-register-gen 9.78ms                                    │
+│ D fw.proto.axi.ip.axi-register-emitted 1.01ms                                │
+│ W fw.proto.axi.ip.axi-register-img 27.65s                                    │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'count' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'n' generates 32 bits.                                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'evals' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./s… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'count' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'n' generates 32 bits.                                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'evals' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./s… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│ D fw.proto.axi.ip.axi-register-netlist 6.86ms                                │
+│ D fw.proto.axi.ip.axi-register-synth 552.26ms                                │
+│ D fw.proto.axi.ip.axi-register-run 137.21ms                                  │
+│ D fw.proto.axi.ip.axi-register 0.68ms                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-150420/results.json
