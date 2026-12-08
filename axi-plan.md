@@ -43,7 +43,7 @@ AXI4-Stream kit (its step E2a).
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
-| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | in progress: K6a done (§9 "K6a part 1/2"); K6b done (`cdc_channel`, fw-hdl b25016a, §9 "K6b"); K6c done (fw-hdl 155d28a, §9 "K6c"); next K6d (triage) |
+| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | done: K6a (§9 "K6a part 1/2"), K6b (fw-hdl b25016a), K6c (fw-hdl 155d28a), K6d triage (fw-hdl 52350f4, §9 "K6d") |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K6d (§4 "### K6" item 4): update `triage.yaml` for rows K6a-K6c made obsolete (list at the end of §9 "K6b" and "K6c"), then `fw-hdl-analyze dataset summary`. K6a-K6c done: §9 "K6a part 1", "K6a part 2", "K6b", "K6c".
+**Resume here:** K7 (§4 "### K7"): bind the AXI4/Lite checkers on the `ip` benches (`axi_ram`, `axi_crossbar`), add `axil_ram` and `axi_register` wrapped IPs, then formal on the slices. K6 done: §9 "K6a part 1" .. "K6d".
 
 ## §1 Ground rules for the runner
 
@@ -790,3 +790,26 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
 - For K6d: triage rows `mmio_regfile:axi_dma.axi_dma_rd_inst.out_fifo_tdata` and
   `...axi_dma_rd_inst.addr_reg` now match nothing; `...axi_dma_wr_inst.active_count_av_reg`
   stays fp; axi_vfifo `fixed_delay` rows may need review.
+
+### K6d (2026-12-08)
+
+- `triage.yaml` (verilog-axi) follows the kits; `dataset summary` "Stale verdicts": None
+  (was 3). fw-hdl 52350f4.
+  - retired (comment kept): `fixed_delay:axil_cdc.*_flag_reg` fp (K6b),
+    `mmio_regfile:axi_dma.axi_dma_rd_inst.out_fifo_tdata` fp and `...addr_reg` fp (K6c).
+  - new: `cdc_channel:axil_cdc.*_flag_reg` tp (kit-labelled CDC channel);
+    `cdc_channel:axi_vfifo.cfg_enable_reg` noise (2-flop sync of a config bit, not a channel);
+    `fixed_delay:axi_vfifo*rst_sync_1_reg` noise (reset synchronizer, 6 matches incl.
+    axi_vfifo_raw); `mmio_regfile:axi_ram.read_addr_reg` fp (composed-guards, burst address).
+  - widened: `fifo:axi_*dma*out_fifo_*` tp (now also axi_dma_rd/wr, axi_cdma; note: one per
+    channel since K6a); `mmio_regfile:axi_*dma*active_count_av_reg` fp (axi_dma_wr, axi_cdma).
+  - handshake_register note: one match per channel (K6a), verdicts unchanged.
+- Pattern totals: fixed_delay 6 untriaged -> 6 noise; cdc_channel 2 tp/1 noise; fifo 6 -> 9 tp;
+  mmio_regfile fp 3 -> 4.
+- Still untriaged (not changed by K6; left for later triage): axil_crossbar `fifo_decerr`,
+  axi_vfifo(_dec) `out_fifo_tdata`/`seg_mem_end` (fifo, mmio_regfile), axi_crossbar
+  `thread_count_reg`, axi_{c,}dma_desc_mux, axi_interconnect `m_axi_wdata_reg` (mmio_regfile).
+- K6 Exit check: fixtures per change (test_kits.py `-k fold`, `-k fifos_fold`,
+  `-k "cdc or cross_clock"`, `-k "regfile or vfifo"`); wb_dma and wb_conmax records
+  byte-identical to pre-K6 (fw-hdl 0160cf5), so the acceptance ranking is unchanged; dataset
+  re-run and explained in §9 K6a-K6c. Tests 233 pass, 1 skip (`logs/k6d-tests.log`). K6 done.
