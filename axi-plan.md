@@ -45,7 +45,7 @@ AXI4-Stream kit (its step E2a).
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | todo |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
-| D1 | Triage the 15 surveyed tops (`triage.yaml`) | todo |
+| D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | todo |
 | D3 | Timing reports on more tops | todo |
 | D4 | Before/after: re-run the dataset with the kits; measured version of the "What this would have changed" table | todo |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** D1 (triage the 15 tops; drop the now-unmatched `pin_interface:.*axi*` rule), then D2, D3. K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
+**Resume here:** D2 (survey the remaining tops, then parameter variants), then D3. K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
 
 ## §1 Ground rules for the runner
 
@@ -520,3 +520,19 @@ attribution (follow-ups 1 and 2).
     (sink always ready) is an owner question, asked with the K1 sign-off.
   - Partial matches come from `match_ports` but are not yet written to report.json (needs a
     report.schema change; do in K4 with the AXI4 kit).
+
+### D1 (done)
+
+- `triage.yaml` labels every match on axi_register, axil_register, axi_dma, axil_reg_if,
+  axi_fifo (both variants). Rule: a recurrence is tp only when the register's own next value is
+  arithmetic on itself (grep `x_next = x_reg +/-`); others fp (block-granular attribution).
+  axi_dma: 16 of 82 recurrences tp (addr, op/input/output counters, 6 FIFO pointers,
+  active_count, length), matching the doc's "about 15". Slice ready-reg recurrences: noise.
+  axil_reg_if wide_mux: fp (2-way hold mux). composed-guards adds an fp
+  `mmio_regfile:...axi_dma_rd_inst.addr_reg`. `pin_interface:.*axi*` rule dropped (K2).
+- Misses noted: axil_reg_if has no mmio_regfile match, which is right (a bus-to-reg_* bridge,
+  no registers inside). The `fifo` pattern misses axi_fifo's own FIFO (`mem[]` + rd/wr_ptr in
+  axi_fifo_wr/rd); axi_ram and axi_vfifo_raw get no fifo/ram match either; axi_adapter has no
+  matches (does not elaborate, owner follow-up 5).
+- Summary: recurrence precision 22% labelled (26 tp / 8 noise / 82 fp). Tests 210 pass, 1 skip.
+
