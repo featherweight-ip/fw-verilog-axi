@@ -43,7 +43,7 @@ AXI4-Stream kit (its step E2a).
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
-| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | in progress: K6a part 1 (stage folding) fw-hdl 0a34b0c; next K6a part 2 (FIFO folding) |
+| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | in progress: K6a done (stage folding fw-hdl 0a34b0c, FIFO folding see §9 "K6a part 2"); next K6b (`axil_cdc` fixed_delay) |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K6a part 2 (§4 "### K6" item 1, FIFO half): fold `fifo` matches of one kit channel (`axi_dma_rd` output FIFO: 6 -> 1). Part 1 (register-slice stages) done: §9 "K6a part 1".
+**Resume here:** K6b (§4 "### K6" item 2): a clock-crossed AXI-Lite channel (`axil_cdc`) no longer ruled out as `fixed_delay`. K6a (stage + FIFO folding) done: §9 "K6a part 1", "K6a part 2".
 
 ## §1 Ground rules for the runner
 
@@ -722,3 +722,23 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
   candidate on a critical path) fold with them: axi_register_t2 9 -> 1, axil_register_t2 2 -> 1.
   Rerun is byte-identical. Tests 227 pass, 1 skip.
 
+### K6a part 2 (2026-12-08)
+
+- `fifo.match` now groups memories of one instance with the same (`wptr`, `rptr`) pair; the
+  group folds into one match when every memory meets one kit channel's payload at the
+  instance's ports (read data reach an output payload pin directly or through one register, or
+  an input payload pin is written in directly or through one register; a channel the FIFO
+  drives is preferred). Folded params keep `memory` (first memory, so `rank/findings.py`
+  occupancy lookups still work; all memories share the pointers) and add `memories`, `fields`,
+  `kit`; `width` is summed. Unfolded FIFOs are unchanged.
+- Test `test_axi_dma_fifos_fold_per_channel`: axi_dma rd output FIFO 6 -> 1
+  (`axi4s:m_axis_read_data.t`), wr output FIFO 3 -> 1 (`axi4:m_axi.w`). Tests 228 pass, 1 skip.
+- Dataset re-run, all IPs both variants (`logs/k6a2-diff.log`): wb_dma, wb_conmax unchanged;
+  fifo counts fold in axi_cdma 3->1, axi_dma(_nolast,_unaligned) 9->2, axi_dma_rd 6->1,
+  axi_dma_wr 3->1, axi_vfifo 11->2, axi_vfifo_dec 16->3, axil_crossbar 16->8. slack_histogram
+  folds with them (axi_cdma 56->54, axi_dma 96->89).
+- Loose label (known): axil_crossbar's per-slave transaction FIFOs (`fifo_decerr`+`fifo_select`)
+  fold under `axi4l:m_axil.r`/`.b`, and axi_vfifo_dec's `ctrl_fifo_seg` (5 memories) under
+  `rv:input`: these are routing/control FIFOs whose contents steer, not carry, the channel's
+  payload. The fold is right (shared pointers); the `kit` label only says which channel the
+  contents reach. Probe: `logs/k6a2-fifo-probe.py <top> <files>` (from packages/fw-hdl).
