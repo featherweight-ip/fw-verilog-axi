@@ -1,51 +1,20 @@
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/export.envrc
-  E: Package-map file 
-/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/packages/dv-flow-
-package-map.yaml not found
-  E: Import file fw-hdl not found
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/flow.yaml
-  E: failed to find task 'fw-hdl.hdl.sv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/fw_proto/flow
-.yaml:9:5
-  E: failed to find task 'fw-hdl.hdl.sv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/src/flow.yaml
-:59:5
-  E: failed to find task 'fw-hdl.hdl.rv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/src/flow.yaml
-:59:5
-  E: failed to find task 'fw-hdl.hdl.sv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/src/flow.yaml
-:69:5
-  E: failed to find task 'fw-hdl.hdl.sv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/src/flow.yaml
-:78:5
-  E: failed to find task 'fw-hdl.hdl.sv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/flow.ya
-ml:115:5
-  E: failed to find task 'fw-hdl.hdl.rv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/flow.ya
-ml:115:5
-  E: failed to find task 'fw-hdl.hdl.sv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/flow.ya
-ml:152:5
-  E: failed to find task 'fw-hdl.hdl.rv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/flow.ya
-ml:152:5
-  E: failed to find task 'fw-hdl.hdl.rv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/formal/
-flow.yaml:57:5
-  E: failed to find task 'fw-hdl.hdl.rv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/formal/
-flow.yaml:65:5
-  E: failed to find task 'fw-hdl.hdl.rv-src'
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/formal/
-flow.yaml:75:5
-Error(s) encountered while loading package definition
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+  W: root task 'fw.proto.axi.fv-prove' declares no std.Result in produces:
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/flow.yaml:98
+>> [1] Task fw.proto.axi.formal.prove
+<< [1] Task fw.proto.axi.formal.prove 649.03mS
+>> [1] Task fw.proto.axi.fv-prove
+<< [1] Task fw.proto.axi.fv-prove 0.41mS
+╭───────────────────── Task Summary (Total: 2 | Done: 2) ──────────────────────╮
+│ D fw.proto.axi.formal.prove 649.03ms                                         │
+│ D fw.proto.axi.fv-prove 0.41ms                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-073720/results.json

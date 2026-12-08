@@ -36,7 +36,7 @@ AXI4-Stream kit (its step E2a).
 
 | Step | What | State |
 |---|---|---|
-| A0 | Environment: `ivpm update -d dev`, editable installs, branches, baselines | doing: env, installs, branches, analysis baseline (202 pass, 1 skip), proto env + fw-proto-axi `tests` (14/14 pass) done; `ip`, `fv-prove` running detached (§9) |
+| A0 | Environment: `ivpm update -d dev`, editable installs, branches, baselines | done: analysis 202 pass/1 skip; fw-proto-axi `tests` 14/14, `ip` 1/1, `fv-prove` 1/1 (§9) |
 | A1 | Reproduce the analysis baseline on the pinned reference (dataset records identical) | todo |
 | K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | todo |
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | todo |
@@ -56,8 +56,8 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** A0 step 4: collect the detached `ip` / `fv-prove` runs (`logs/a0-fw-proto-axi-{ip,fv-prove}.{log,rc}`,
-written by `env/proto/run-baselines.sh`); record counts and failsets in §9; then A1.
+**Resume here:** A1: `fw-hdl-analyze dataset run analysis/dataset/ips/verilog-axi/ip.yaml --src packages/verilog-axi`
+for both variants, `git diff` the records; set `source.package: verilog-axi`.
 
 ## §1 Ground rules for the runner
 
@@ -475,3 +475,13 @@ attribution (follow-ups 1 and 2).
   - **`dfm run tests`: 14/14 pass** (`logs/a0-fw-proto-axi-tests.log`, ~19 min at -j 1 from clean).
   - `ip` takes longer than one 10-min command: running detached via
     `setsid nohup env/proto/run-baselines.sh ip fv-prove` (writes `.log` and `.rc` per suite).
+- 2026-12-08 (A0, done): fw-proto-axi baselines.
+  - Detached runs do NOT survive the end of a runner step (the `ip` run died mid-synth at the
+    step boundary, no `.rc`). Instead rerun in the foreground with `timeout 580`: dfm caches
+    finished tasks, so a rerun picks up where the last one stopped.
+  - `env/proto/.envrc` had become blocked by direnv; `direnv allow env/proto` fixed it.
+  - **`dfm run ip`: pass** (results.json counts total 1 / pass 1, no failures; 26 tasks;
+    `logs/a0-fw-proto-axi-ip.log` is the finishing rerun, `-ip-part1.log` the first part).
+  - **`dfm run fv-prove`: pass** (1/1; sby `axi4_slice_fv` prove `abc pdr` PASS and cover PASS,
+    under 1 s; `logs/a0-fw-proto-axi-fv-prove.log`).
+  - Failset for all fw-proto-axi baselines: empty.

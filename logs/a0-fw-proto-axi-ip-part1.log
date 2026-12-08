@@ -1,0 +1,533 @@
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/export.envrc
+  W: root task 'fw.proto.axi.ip' declares no std.Result in produces:
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/flow.yaml:90
+>> [1] Task fw.proto.axi.ip.axi-ram-rtl
+<< [1] Task fw.proto.axi.ip.axi-ram-rtl 4.15mS
+>> [1] Task fw.proto.axi.ip.axi-ram-gen-top
+<< [1] Task fw.proto.axi.ip.axi-ram-gen-top 2.02mS
+>> [1] Task fw.proto.axi.ip.axi-ram-tb
+<< [1] Task fw.proto.axi.ip.axi-ram-tb 2.01mS
+>> [1] Task fw.proto.axi.ip.demofull-rtl
+<< [1] Task fw.proto.axi.ip.demofull-rtl 2.48mS
+>> [1] Task fw.proto.axi.ip.demofull-gen-top
+<< [1] Task fw.proto.axi.ip.demofull-gen-top 1.82mS
+>> [1] Task fw.proto.axi.ip.demofull-tb
+<< [1] Task fw.proto.axi.ip.demofull-tb 1.96mS
+>> [1] Task fw.proto.axi.ip.axi-crossbar-rtl
+<< [1] Task fw.proto.axi.ip.axi-crossbar-rtl 3.30mS
+>> [1] Task fw.proto.axi.ip.axi-crossbar-gen-top
+<< [1] Task fw.proto.axi.ip.axi-crossbar-gen-top 1.87mS
+>> [1] Task fw.proto.axi.ip.axi-crossbar-tb
+<< [1] Task fw.proto.axi.ip.axi-crossbar-tb 1.85mS
+>> [1] Task fw.proto.axi.ip.presets-gen-top
+<< [1] Task fw.proto.axi.ip.presets-gen-top 1.94mS
+>> [1] Task fw.proto.axi.ip.presets-pkg
+<< [1] Task fw.proto.axi.ip.presets-pkg 137.71mS
+>> [1] Task fw.proto.axi.ip.tb-common
+<< [1] Task fw.proto.axi.ip.tb-common 141.89mS
+>> [1] Task fw.proto.axi.ip.presets-gen-img
+>> [2] Task fw.proto.axi.ip.axi-ram-pkg
+<< [2] Task fw.proto.axi.ip.axi-ram-pkg 266.47mS
+>> [2] Task fw.proto.axi.ip.demofull-pkg
+<< [2] Task fw.proto.axi.ip.demofull-pkg 260.59mS
+>> [2] Task fw.proto.axi.ip.axi-crossbar-pkg
+<< [2] Task fw.proto.axi.ip.axi-crossbar-pkg 250.60mS
+>> [2] Task fw.proto.axi.ip.axi-ram-gen-img
+>> [3] Task fw.proto.axi.ip.demofull-gen-img
+>> [4] Task fw.proto.axi.ip.axi-crossbar-gen-img
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.presets-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/pres
+ets/./preset_rtl.svh:27:15
+  W fw.proto.axi.ip.presets-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/pres
+ets/./preset_rtl.svh:28:15
+  W fw.proto.axi.ip.presets-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/pres
+ets/./preset_rtl.svh:22:35
+  W fw.proto.axi.ip.presets-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/pres
+ets/./preset_rtl.svh:23:35
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.presets-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.presets-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/pres
+ets/./preset_rtl.svh:27:15
+  W fw.proto.axi.ip.presets-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/pres
+ets/./preset_rtl.svh:28:15
+  W fw.proto.axi.ip.presets-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/pres
+ets/./preset_rtl.svh:22:35
+  W fw.proto.axi.ip.presets-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/pres
+ets/./preset_rtl.svh:23:35
+<< [4] Task fw.proto.axi.ip.presets-gen-img 52.69s
+>> [4] Task fw.proto.axi.ip.presets-gen
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_change' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'prev' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_base.svh:142:20
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_change' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'm_val' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_base.svh:142:20
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_winner' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'a' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_block.svh:181:24
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_winner' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'a' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_block.svh:197:20
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_winner' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'a' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_block.svh:210:24
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_winner' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'a' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_block.svh:225:20
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:18:11
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:19:11
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:20:11
+  W fw.proto.axi.ip.axi-ram-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:23:11
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_change' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'prev' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_base.svh:142:20
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_change' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'm_val' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_base.svh:142:20
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_winner' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'a' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_block.svh:181:24
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_winner' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'a' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_block.svh:197:20
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_winner' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'a' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_block.svh:210:24
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'set_winner' expects 64 bits on the Function Argument, but Function Argument's 
+VARREF 'a' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+reg_block.svh:225:20
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:18:11
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:19:11
+  W fw.proto.axi.ip.axi-ram-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:20:11
+  W fw.proto.axi.ip.axi-ram-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:23:11
+<< [4] Task fw.proto.axi.ip.axi-ram-gen-img 99.78s
+>> [4] Task fw.proto.axi.ip.axi-ram-gen
+>> [5] Task fw.proto.axi.ip.axi-ram-gen-neg
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:15:11
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:16:11
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:17:11
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator METHODCALL 'tie' 
+expects 64 bits on the Function Argument, but Function Argument's VARREF 'RDATA'
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:22:11
+  W fw.proto.axi.ip.demofull-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:20:31
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator ADD expects 64 bits
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:15:11
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:16:11
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:17:11
+  W fw.proto.axi.ip.demofull-gen-img: [WIDTHEXPAND] Operator METHODCALL 'tie' 
+expects 64 bits on the Function Argument, but Function Argument's VARREF 'RDATA'
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:22:11
+  W fw.proto.axi.ip.demofull-gen-img: [IGNOREDRETURN] Ignoring return value of 
+non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/demo
+full/./demofull_rtl.svh:20:31
+<< [5] Task fw.proto.axi.ip.demofull-gen-img 143.33s
+>> [5] Task fw.proto.axi.ip.demofull-gen
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:21:11
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:22:11
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:23:11
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:28:32
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:29:32
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:30:32
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:31:32
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:21:11
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:22:11
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [WIDTHEXPAND] Operator METHODCALL 
+'param' expects 64 bits on the Function Argument, but Function Argument's SEL 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:23:11
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:28:32
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:29:32
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:30:32
+  W fw.proto.axi.ip.axi-crossbar-gen-img: [IGNOREDRETURN] Ignoring return value 
+of non-void function (IEEE 1800-2023 13.4.1)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+crossbar/./xbar_rtl.svh:31:32
+<< [5] Task fw.proto.axi.ip.axi-crossbar-gen-img 191.42s
+>> [5] Task fw.proto.axi.ip.axi-crossbar-gen
+<< [5] Task fw.proto.axi.ip.presets-gen 140.19s
+>> [5] Task fw.proto.axi.ip.presets-emitted
+<< [5] Task fw.proto.axi.ip.presets-emitted 4.38mS
+>> [5] Task fw.proto.axi.ip.presets
+presets def_lc: PASS (log /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.presets/lint_def_lc.log)
+presets def_uc: PASS (log /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.presets/lint_def_uc.log)
+presets wide_lc: PASS (log /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.presets/lint_wide_lc.log)
+presets wide_uc: PASS (log /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.presets/lint_wide_uc.log)
+<< [5] Task fw.proto.axi.ip.presets 205.40mS
+<< [4] Task fw.proto.axi.ip.axi-ram-gen 92.35s
+>> [4] Task fw.proto.axi.ip.axi-ram-emitted
+<< [4] Task fw.proto.axi.ip.axi-ram-emitted 4.12mS
+>> [4] Task fw.proto.axi.ip.axi-ram-img
+>> [5] Task fw.proto.axi.ip.axi-ram-netlist
+netlist: PASS (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.axi-ram-gen/ram_sys.sv matches /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_ram/ram_sys_ref.sv)
+<< [5] Task fw.proto.axi.ip.axi-ram-netlist 12.32mS
+<< [4] Task fw.proto.axi.ip.axi-ram-gen-neg 92.53s
+>> [4] Task fw.proto.axi.ip.axi-ram-synth
+Task exception was never retrieved
+future: <Task finished name='Task-109' coro=<TaskNodeLeaf.do_run() done, defined at /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/task_node_leaf.py:29> exception=SystemExit(143)>
+Traceback (most recent call last):
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/bin/dfm", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/__main__.py", line 1177, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/__main__.py", line 37, in __call__
+    return self._instance(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/cmds/cmd_run.py", line 562, in __call__
+    asyncio.run(runner.run(tasks))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/usr/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/task_node_leaf.py", line 34, in do_run
+    ret = await self._do_run(runner, rundir, memento)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/task_node_leaf.py", line 347, in _do_run
+    return await self._run_task(runner, rundir, inputs, changed, memento)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/task_node_leaf.py", line 374, in _run_task
+    self.result : TaskDataResult = await self.task(ctxt, input)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/exec_callable.py", line 135, in __call__
+    result = await callable(ctxt, input)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 4, in pytask
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ip_checks.py", line 55, in synth
+    rc = subprocess.run(cmd, cwd=input.rundir).returncode
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1201, in communicate
+    self.wait()
+  File "/usr/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/dv-flow-mgr/src/dv_flow/mgr/jobserver.py", line 404, in _signal_handler
+    raise SystemExit(128 + signum)
+SystemExit: 143
