@@ -1,0 +1,47 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+  W: root task 'fw.proto.axi.fv-reg' declares no std.Result in produces:
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/flow.yaml:107
+>> [1] Task fw.proto.axi.formal.reg-bmc
+>> [2] Task fw.proto.axi.formal.reg-prove
+<< [2] Task fw.proto.axi.formal.reg-bmc 81.35s
+<< [1] Task fw.proto.axi.formal.reg-prove 97.11s
+>> [1] Task fw.proto.axi.fv-reg
+<< [1] Task fw.proto.axi.fv-reg 0.41mS
+╭───────────────────── Task Summary (Total: 3 | Done: 3) ──────────────────────╮
+│ D fw.proto.axi.formal.reg-bmc 81.35s                                         │
+│ D fw.proto.axi.formal.reg-prove 97.11s                                       │
+│ D fw.proto.axi.fv-reg 0.41ms                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-152459/results.json
+SBY 15:26:19 [axil_register_fv_bmc_t0] DONE (PASS, rc=0)
+SBY 15:26:19 [axil_register_fv_bmc_t1] DONE (PASS, rc=0)
+SBY 15:26:20 [axil_register_fv_bmc_t2] DONE (PASS, rc=0)
+SBY 15:25:10 [axi_register_fv_bmc_t0] DONE (PASS, rc=0)
+SBY 15:25:21 [axi_register_fv_bmc_t1] DONE (PASS, rc=0)
+SBY 15:26:18 [axi_register_fv_bmc_t2] DONE (PASS, rc=0)
+SBY 15:25:10 [axi_register_fv_bmc_t0] DONE (PASS, rc=0)
+SBY 15:25:21 [axi_register_fv_bmc_t1] DONE (PASS, rc=0)
+SBY 15:26:18 [axi_register_fv_bmc_t2] DONE (PASS, rc=0)
+SBY 15:26:19 [axil_register_fv_bmc_t0] DONE (PASS, rc=0)
+SBY 15:26:19 [axil_register_fv_bmc_t1] DONE (PASS, rc=0)
+SBY 15:26:20 [axil_register_fv_bmc_t2] DONE (PASS, rc=0)
+SBY 15:26:36 [axil_register_fv_cover_t2] DONE (PASS, rc=0)
+SBY 15:26:20 [axil_register_fv_prove_t0] DONE (PASS, rc=0)
+SBY 15:26:21 [axil_register_fv_prove_t1] DONE (PASS, rc=0)
+SBY 15:26:21 [axil_register_fv_prove_t2] DONE (PASS, rc=0)
+SBY 15:26:35 [axi_register_fv_cover_t2] DONE (PASS, rc=0)
+SBY 15:26:33 [axi_register_fv_prove_t0] DONE (PASS, rc=0)
+SBY 15:26:20 [axil_register_fv_prove_t0] DONE (PASS, rc=0)
+SBY 15:26:21 [axil_register_fv_prove_t1] DONE (PASS, rc=0)
+SBY 15:26:21 [axil_register_fv_prove_t2] DONE (PASS, rc=0)
+SBY 15:26:33 [axi_register_fv_prove_t0] DONE (PASS, rc=0)
+SBY 15:26:35 [axi_register_fv_cover_t2] DONE (PASS, rc=0)
+SBY 15:26:36 [axil_register_fv_cover_t2] DONE (PASS, rc=0)

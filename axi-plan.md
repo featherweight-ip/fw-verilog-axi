@@ -44,7 +44,7 @@ AXI4-Stream kit (its step E2a).
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | done: K6a (§9 "K6a part 1/2"), K6b (fw-hdl b25016a), K6c (fw-hdl 155d28a), K6d triage (fw-hdl 52350f4, §9 "K6d") |
-| K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | doing: K7a survey, K7b sim binds (fw-proto-axi 142dc83), K7c axi_register + axil_ram (64d4dad, 70502dd) done; K7d formal todo |
+| K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | done: K7a survey, K7b sim binds (fw-proto-axi 142dc83), K7c axi_register + axil_ram (64d4dad, 70502dd), K7d formal `fv-reg` + reg-teeth (fb2e4b8) (§9 "K7d") |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
 | D3 | Timing reports on more tops | done: fw-hdl 0007730; 8 tops with reports, axi_adapter/axi_dp_ram recorded reasons (§9) |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K7d (plan in §9 "K7a"): formal on axi_register and axil_register against the checkers, planted faults caught. Note §9 "K7c": axil_ram answers in the handshake cycle (A3.3.1 deviation); check whether axil_register does too before expecting a clean proof.
+**Resume here:** D4 (§4 "D4 Before and after"): re-run every verilog-axi top with the kits, `dataset summary`, write `docs/kit-results.md`. Carry the K7 findings into it (§9 "K7c": axil_ram answers in the handshake cycle; §9 "K7d": verilog-axi's sync reset keeps VALID high in the first reset cycle).
 
 ## §1 Ground rules for the runner
 
@@ -862,3 +862,25 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
   Teeth on the dfm image: +plant 20 errors, +plant_chk 1845 (logs/k7c-axil-ram-plant.log).
   Open for the owner: the kit's b_after_write / r_after_read facts are false for axil_ram, which
   matters if the analysis (D4) trusts them on this top.
+
+### K7d (formal: register slices against the checkers)
+- fw-proto-axi fb2e4b8: `tests/formal/fv_reg.sh <axi|axil> <bmc|prove|cover> <depth> <work> [rtl]`,
+  harnesses `tests/formal/axi_register_fv.sv`, `axil_register_fv.sv` (DUT from
+  `packages/verilog-axi/rtl`, ADDR 16, DATA 32, ID 1; free manager on s, free subordinate on m;
+  s checker ASSUME_MGR, m checker ASSUME_SUB, so the register's side is asserted on both ports).
+  `FV_REGTYPE` sets all five `*_REG_TYPE`. dfm: `formal.reg-bmc`, `formal.reg-prove` (root
+  `fv-reg`, ~100 s), `formal.reg-teeth` (in `fv-teeth`).
+- Results: BMC depth 12 PASS for both at type 0, 1, 2. abc pdr proves axil_register at 0/1/2 (~1 s
+  each) and axi_register at 0; axi_register at 1/2 did not finish in 400 s (bounded only).
+  Covers (type 2): a write B and a read RLAST reached through each register. Teeth: 5 RTL mutants
+  (AR overrun in the simple buffer, skid drops an AR, RLAST dropped, Lite B valid out of reset,
+  Lite R withdrawn after a stall) all FAIL.
+- **Finding: sync reset vs A3.1.2.** With a reset after the first (`FV_DEFINES=-DFV_RERESET`),
+  axi_register at types 1/2 keeps m_axi AWVALID/WVALID high in the first cycle of reset (its valid
+  registers clear at the next edge); the checker's "VALID low during reset" rule fails. The harnesses
+  therefore allow one reset only. The same holds for any verilog-axi top with registered VALIDs.
+- Harness limits (not RTL faults): AXI4 writes full-width and aligned (the checker cannot check strobes
+  of a W beat that runs ahead of its AW on s, but the register may put the AW first on m, where they
+  are checked); m-side checker MAX_OUT 4 vs 2 on s (the AW register holds back up to two AWs, so more
+  W bursts run ahead on m). No data-integrity scoreboard: payload is only checked by the protocol rules.
+- axil_register does not answer early (unlike axil_ram): it only forwards, so b_after_write holds.

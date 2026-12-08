@@ -1,0 +1,29 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+>> [1] Task fw.proto.axi.formal.reg-teeth
+<< [1] Task fw.proto.axi.formal.reg-teeth 39.92s
+╭───────────────────── Task Summary (Total: 1 | Done: 1) ──────────────────────╮
+│ D fw.proto.axi.formal.reg-teeth 39.92s                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-152644/results.json
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+l-rd-r-withdrawn: SBY 15:27:24 [axil_register_fv_bmc_t1] DONE (FAIL, rc=2)
+l-wr-b-reset: SBY 15:27:24 [axil_register_fv_bmc_t2] DONE (FAIL, rc=2)
+rd-simple-ar-overrun: SBY 15:26:50 [axi_register_fv_bmc_t1] DONE (FAIL, rc=2)
+rd-skid-drops-ar: SBY 15:27:20 [axi_register_fv_bmc_t2] DONE (FAIL, rc=2)
+rd-skid-no-rlast: SBY 15:27:23 [axi_register_fv_bmc_t2] DONE (FAIL, rc=2)
