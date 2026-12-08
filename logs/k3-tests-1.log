@@ -1,0 +1,1407 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+>> [1] Task fw.proto.axi.checker
+<< [1] Task fw.proto.axi.checker 3.60mS
+>> [1] Task fw.proto.axi.suites.rv-orig-run
+<< [2] Task fw.proto.axi.suites.rv-orig-run 75.41mS
+>> [1] Task fw.proto.axi.suites.rv-pilot-run
+<< [2] Task fw.proto.axi.suites.rv-pilot-run 81.00mS
+>> [1] Task fw.proto.axi.suites.l1-link-xtor
+<< [1] Task fw.proto.axi.suites.l1-link-xtor 45.43mS
+>> [1] Task fw.proto.axi.suites.types-run
+>> [2] Task fw.proto.axi.suites.rv-pilot
+<< [3] Task fw.proto.axi.suites.types-run 89.85mS
+>> [2] Task fw.proto.axi.suites.xtor-bench
+<< [2] Task fw.proto.axi.suites.xtor-bench 49.55mS
+>> [2] Task fw.proto.axi.suites.rules-pins-bench
+<< [2] Task fw.proto.axi.suites.rules-pins-bench 83.29mS
+>> [2] Task fw.proto.axi.suites.l1-bench-xtor
+<< [2] Task fw.proto.axi.suites.l1-bench-xtor 85.93mS
+>> [2] Task fw.proto.axi.suites.rules-teeth-bench-xtor
+<< [2] Task fw.proto.axi.suites.rules-teeth-bench-xtor 51.62mS
+>> [2] Task fw.proto.axi.suites.l2-bench-xtor
+<< [2] Task fw.proto.axi.suites.rv-pilot 419.10mS
+<< [1] Task fw.proto.axi.suites.l2-bench-xtor 58.03mS
+>> [1] Task fw.proto.axi.suites.l2-mem-bench-xtor
+<< [1] Task fw.proto.axi.suites.l2-mem-bench-xtor 55.57mS
+>> [1] Task fw.proto.axi.suites.l1-bench-tlm
+<< [1] Task fw.proto.axi.suites.l1-bench-tlm 41.01mS
+>> [1] Task fw.proto.axi.suites.rules-teeth-bench-tlm
+<< [1] Task fw.proto.axi.suites.rules-teeth-bench-tlm 40.87mS
+>> [1] Task fw.proto.axi.suites.l2-bench-tlm
+<< [1] Task fw.proto.axi.suites.l2-bench-tlm 46.07mS
+>> [1] Task fw.proto.axi.suites.l2-mem-bench-tlm
+<< [1] Task fw.proto.axi.suites.l2-mem-bench-tlm 46.21mS
+>> [1] Task fw.proto.axi.suites.weave-run
+>> [2] Task fw.proto.axi.suites.types
+  I fw.proto.axi.suites.types: SVUnit pass: 7 of 7 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.types)
+<< [2] Task fw.proto.axi.suites.types 4.72mS
+>> [2] Task fw.proto.axi.suites.bundle-run
+<< [2] Task fw.proto.axi.suites.weave-run 7.86mS
+>> [2] Task fw.proto.axi.suites.xtor-img
+>> [3] Task fw.proto.axi.suites.rules-pins-img
+>> [4] Task fw.proto.axi.suites.l1-img.xtor
+<< [4] Task fw.proto.axi.suites.bundle-run 163.50mS
+>> [4] Task fw.proto.axi.suites.rules-teeth-img.xtor
+>> [5] Task fw.proto.axi.suites.l2-img.xtor
+>> [6] Task fw.proto.axi.suites.l2-mem-img.xtor
+>> [7] Task fw.proto.axi.suites.l1-img.tlm
+>> [8] Task fw.proto.axi.suites.rules-teeth-img.tlm
+>> [9] Task fw.proto.axi.suites.l2-img.tlm
+>> [10] Task fw.proto.axi.suites.l2-mem-img.tlm
+>> [11] Task fw.proto.axi.suites.weave
+  I fw.proto.axi.suites.weave: SVUnit pass: 5 of 5 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.weave)
+<< [11] Task fw.proto.axi.suites.weave 1.53mS
+>> [11] Task fw.proto.axi.suites.bundle
+  I fw.proto.axi.suites.bundle: SVUnit pass: 5 of 5 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.bundle)
+<< [11] Task fw.proto.axi.suites.bundle 1.27mS
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ASSIGN expects 64 bits 
+on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ASSIGN expects 64 bits 
+on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ASSIGN expects 64 bits 
+on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ASSIGN expects 64 bits 
+on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.xtor-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+<< [10] Task fw.proto.axi.suites.xtor-img 36.37s
+>> [10] Task fw.proto.axi.suites.xtor-run
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ASSIGN expects 64
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ASSIGN expects 64
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ASSIGN expects 64
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ASSIGN expects 64
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.rules-pins-img: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+<< [10] Task fw.proto.axi.suites.rules-pins-img 51.00s
+>> [10] Task fw.proto.axi.suites.rules-pins-run
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l1-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+<< [10] Task fw.proto.axi.suites.l1-img.xtor 91.79s
+>> [10] Task fw.proto.axi.suites.l1-run.xtor
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ADD expects
+64 bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ADD expects
+64 bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ASSIGN 
+expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ASSIGN 
+expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ADD expects
+64 bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator SUB expects
+64 bits on the RHS, but RHS's VARREF 'BUS' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_rules_teeth_cell.sv:296:43
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ADD expects
+64 bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ADD expects
+64 bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ASSIGN 
+expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ASSIGN 
+expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator ADD expects
+64 bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.rules-teeth-img.xtor: [WIDTHEXPAND] Operator SUB expects
+64 bits on the RHS, but RHS's VARREF 'BUS' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_rules_teeth_cell.sv:296:43
+<< [10] Task fw.proto.axi.suites.rules-teeth-img.xtor 119.00s
+>> [10] Task fw.proto.axi.suites.rules-teeth-run.xtor
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_env.sv:500:24
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:81:64
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:94:63
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's URANDOMRANGE 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:130:28
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's MEMBERREF 'write' generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:41
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's MEMBERREF 'write' generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:47
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:207:28
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:259:28
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.xtor: [SELRANGE] Assigning 2 bits to only 1 bit 
+number
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:132:22
+  W fw.proto.axi.suites.l2-img.xtor: [SELRANGE] Selection index out of range: 
+1:0 outside 0:0
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:132:22
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_env.sv:500:24
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:81:64
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:94:63
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's URANDOMRANGE 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:130:28
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's MEMBERREF 'write' generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:41
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's MEMBERREF 'write' generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:47
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:207:28
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:259:28
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.xtor: [SELRANGE] Assigning 2 bits to only 1 bit 
+number
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:132:22
+  W fw.proto.axi.suites.l2-img.xtor: [SELRANGE] Selection index out of range: 
+1:0 outside 0:0
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:132:22
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.xtor: [WIDTHEXPAND] Operator EQ expects 32 bits 
+on the LHS, but LHS's SEL generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+<< [10] Task fw.proto.axi.suites.l2-img.xtor 168.22s
+>> [10] Task fw.proto.axi.suites.l2-run.xtor
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator FUNCREF 
+'rand_req' expects 1 bits on the Function Argument, but Function Argument's 
+MODDIV generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_env.sv:500:24
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:45:82
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:46:47
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:44:32
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'l' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:62:76
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:87:36
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator NEQ expects 32 
+bits on the LHS, but LHS's METHODCALL 'peek' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:87:41
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:93:36
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator NEQ expects 32 
+bits on the LHS, but LHS's METHODCALL 'peek' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:93:41
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator SUB expects 64 
+bits on the LHS, but LHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:125:62
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 
+'rand_req' expects 32 bits on the Function Argument, but Function Argument's 
+ENUMITEMREF 'AXI4_BURST_INCR' generates 2 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:171:28
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's MEMBERREF 
+'len' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:206:28
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:212:28
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:216:30
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ASSIGN expects 
+64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator FUNCREF 
+'rand_req' expects 1 bits on the Function Argument, but Function Argument's 
+MODDIV generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_env.sv:500:24
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:45:82
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:46:47
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:44:32
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'l' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:62:76
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:87:36
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator NEQ expects 32 
+bits on the LHS, but LHS's METHODCALL 'peek' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:87:41
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:93:36
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator NEQ expects 32 
+bits on the LHS, but LHS's METHODCALL 'peek' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:93:41
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator SUB expects 64 
+bits on the LHS, but LHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:125:62
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 
+'rand_req' expects 32 bits on the Function Argument, but Function Argument's 
+ENUMITEMREF 'AXI4_BURST_INCR' generates 2 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:171:28
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's MEMBERREF 
+'len' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:206:28
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:212:28
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:216:30
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.xtor: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+<< [10] Task fw.proto.axi.suites.l2-mem-img.xtor 213.79s
+>> [10] Task fw.proto.axi.suites.l2-mem-run.xtor
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l1-img.tlm: [WAITCONST] Wait statement condition is 
+constant
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/tlm
+/axi4_l1_link.sv:19:18
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l1-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l1-img.tlm: [WAITCONST] Wait statement condition is 
+constant
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/tlm
+/axi4_l1_link.sv:19:18
+<< [10] Task fw.proto.axi.suites.l1-img.tlm 243.33s
+>> [10] Task fw.proto.axi.suites.l1-run.tlm
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ADD expects 
+64 bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ADD expects 
+64 bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ASSIGN 
+expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ASSIGN 
+expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ADD expects 
+64 bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator SUB expects 
+64 bits on the RHS, but RHS's VARREF 'BUS' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_rules_teeth_cell.sv:296:43
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WAITCONST] Wait statement 
+condition is constant
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/tlm
+/axi4_l1_link.sv:19:18
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ADD expects 
+64 bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ADD expects 
+64 bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ASSIGN 
+expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ASSIGN 
+expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator ADD expects 
+64 bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WIDTHEXPAND] Operator SUB expects 
+64 bits on the RHS, but RHS's VARREF 'BUS' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_rules_teeth_cell.sv:296:43
+  W fw.proto.axi.suites.rules-teeth-img.tlm: [WAITCONST] Wait statement 
+condition is constant
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/tlm
+/axi4_l1_link.sv:19:18
+<< [10] Task fw.proto.axi.suites.rules-teeth-img.tlm 267.92s
+>> [10] Task fw.proto.axi.suites.rules-teeth-run.tlm
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_env.sv:500:24
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:81:64
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:94:63
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's URANDOMRANGE 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:130:28
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's MEMBERREF 'write' generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:41
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's MEMBERREF 'write' generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:47
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:207:28
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:259:28
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.tlm: [SELRANGE] Assigning 2 bits to only 1 bit 
+number
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:132:22
+  W fw.proto.axi.suites.l2-img.tlm: [SELRANGE] Selection index out of range: 1:0
+outside 0:0
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:132:22
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.tlm: [WAITCONST] Wait statement condition is 
+constant
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/tlm
+/axi4_l1_link.sv:19:18
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64 
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 bits 
+on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_env.sv:500:24
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:81:64
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:94:63
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's URANDOMRANGE 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:130:28
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's MEMBERREF 'write' generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:41
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's MEMBERREF 'write' generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:47
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:207:28
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req' 
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:259:28
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.tlm: [SELRANGE] Assigning 2 bits to only 1 bit 
+number
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:132:22
+  W fw.proto.axi.suites.l2-img.tlm: [SELRANGE] Selection index out of range: 1:0
+outside 0:0
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:132:22
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:151:75
+  W fw.proto.axi.suites.l2-img.tlm: [WIDTHEXPAND] Operator EQ expects 32 bits on
+the LHS, but LHS's SEL generates 1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_cell.sv:153:79
+  W fw.proto.axi.suites.l2-img.tlm: [WAITCONST] Wait statement condition is 
+constant
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/tlm
+/axi4_l1_link.sv:19:18
+<< [10] Task fw.proto.axi.suites.l2-img.tlm 302.97s
+>> [10] Task fw.proto.axi.suites.l2-run.tlm
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req'
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_env.sv:500:24
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:45:82
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:46:47
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:44:32
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'l' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:62:76
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:87:36
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator NEQ expects 32 
+bits on the LHS, but LHS's METHODCALL 'peek' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:87:41
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:93:36
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator NEQ expects 32 
+bits on the LHS, but LHS's METHODCALL 'peek' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:93:41
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator SUB expects 64 
+bits on the LHS, but LHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:125:62
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 
+'rand_req' expects 32 bits on the Function Argument, but Function Argument's 
+ENUMITEMREF 'AXI4_BURST_INCR' generates 2 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:171:28
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's MEMBERREF 
+'len' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:206:28
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:212:28
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:216:30
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WAITCONST] Wait statement condition is 
+constant
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/tlm
+/axi4_l1_link.sv:19:18
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ASSIGN expects 64
+bits on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator FUNCREF 'rand_req'
+expects 1 bits on the Function Argument, but Function Argument's MODDIV 
+generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_env.sv:500:24
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:45:82
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:46:47
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:44:32
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'l' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:62:76
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:87:36
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator NEQ expects 32 
+bits on the LHS, but LHS's METHODCALL 'peek' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:87:41
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'i' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:93:36
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator NEQ expects 32 
+bits on the LHS, but LHS's METHODCALL 'peek' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:93:41
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator SUB expects 64 
+bits on the LHS, but LHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:125:62
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 
+'rand_req' expects 32 bits on the Function Argument, but Function Argument's 
+ENUMITEMREF 'AXI4_BURST_INCR' generates 2 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:171:28
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's MEMBERREF 
+'len' generates 8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+8 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:206:28
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:212:28
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator ADD expects 64 
+bits on the RHS, but RHS's VARREF 'B8' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:216:30
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 8 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+4 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 4 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHEXPAND] Operator FUNCREF 'req' 
+expects 32 bits on the Function Argument, but Function Argument's SEL generates 
+1 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:178:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:202:22
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:207:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WIDTHTRUNC] Operator METHODCALL 
+'has_resv' expects 1 bits on the Function Argument, but Function Argument's 
+VARREF 'rid' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/axi
+4_l2_mem_cell.sv:218:21
+  W fw.proto.axi.suites.l2-mem-img.tlm: [WAITCONST] Wait statement condition is 
+constant
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/env/tlm
+/axi4_l1_link.sv:19:18
+<< [10] Task fw.proto.axi.suites.l2-mem-img.tlm 335.07s
+>> [10] Task fw.proto.axi.suites.l2-mem-run.tlm
+<< [10] Task fw.proto.axi.suites.xtor-run 299.35s
+>> [10] Task fw.proto.axi.suites.xtor
+  I fw.proto.axi.suites.xtor: SVUnit pass: 3 of 3 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.xtor)
+<< [10] Task fw.proto.axi.suites.xtor 1.45mS
+<< [9] Task fw.proto.axi.suites.rules-pins-run 284.66s
+>> [9] Task fw.proto.axi.suites.rules-pins
+  I fw.proto.axi.suites.rules-pins: SVUnit pass: 13 of 13 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.rules-pins)
+<< [9] Task fw.proto.axi.suites.rules-pins 1.45mS
+<< [8] Task fw.proto.axi.suites.l1-run.xtor 243.93s
+>> [8] Task fw.proto.axi.suites.l1.xtor_1
+  I fw.proto.axi.suites.l1.xtor_1: SVUnit pass: 15 of 15 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l1.xtor_1)
+<< [8] Task fw.proto.axi.suites.l1.xtor_1 1.45mS
+<< [7] Task fw.proto.axi.suites.rules-teeth-run.xtor 216.67s
+>> [7] Task fw.proto.axi.suites.rules-teeth.xtor_1
+  I fw.proto.axi.suites.rules-teeth.xtor_1: SVUnit pass: 17 of 17 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.rules-teeth.xtor_1)
+<< [7] Task fw.proto.axi.suites.rules-teeth.xtor_1 1.39mS
+<< [6] Task fw.proto.axi.suites.l2-run.xtor 167.80s
+>> [6] Task fw.proto.axi.suites.l2.xtor_1
+  I fw.proto.axi.suites.l2.xtor_1: SVUnit pass: 30 of 30 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l2.xtor_1)
+<< [6] Task fw.proto.axi.suites.l2.xtor_1 1.74mS
+<< [5] Task fw.proto.axi.suites.l2-mem-run.xtor 122.31s
+>> [5] Task fw.proto.axi.suites.l2-mem.xtor_1
+  I fw.proto.axi.suites.l2-mem.xtor_1: SVUnit pass: 27 of 27 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l2-mem.xtor_1)
+<< [5] Task fw.proto.axi.suites.l2-mem.xtor_1 1.44mS
+<< [4] Task fw.proto.axi.suites.l1-run.tlm 92.71s
+>> [4] Task fw.proto.axi.suites.l1.tlm_0
+  I fw.proto.axi.suites.l1.tlm_0: SVUnit pass: 15 of 15 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l1.tlm_0)
+<< [4] Task fw.proto.axi.suites.l1.tlm_0 1.39mS
+<< [4] Task fw.proto.axi.suites.l1 1.21mS
+<< [3] Task fw.proto.axi.suites.rules-teeth-run.tlm 68.06s
+>> [3] Task fw.proto.axi.suites.rules-teeth.tlm_0
+  I fw.proto.axi.suites.rules-teeth.tlm_0: SVUnit pass: 17 of 17 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.rules-teeth.tlm_0)
+<< [3] Task fw.proto.axi.suites.rules-teeth.tlm_0 1.35mS
+<< [3] Task fw.proto.axi.suites.rules-teeth 1.16mS
+<< [2] Task fw.proto.axi.suites.l2-run.tlm 33.02s
+>> [2] Task fw.proto.axi.suites.l2.tlm_0
+  I fw.proto.axi.suites.l2.tlm_0: SVUnit pass: 30 of 30 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l2.tlm_0)
+<< [2] Task fw.proto.axi.suites.l2.tlm_0 1.72mS
+<< [2] Task fw.proto.axi.suites.l2 1.11mS
+<< [1] Task fw.proto.axi.suites.l2-mem-run.tlm 868.91mS
+>> [1] Task fw.proto.axi.suites.l2-mem.tlm_0
+  I fw.proto.axi.suites.l2-mem.tlm_0: SVUnit pass: 27 of 27 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l2-mem.tlm_0)
+<< [1] Task fw.proto.axi.suites.l2-mem.tlm_0 1.58mS
+<< [1] Task fw.proto.axi.suites.l2-mem 0.72mS
+>> [1] Task fw.proto.axi.tests
+  I fw.proto.axi.tests: Suite: 14/14 passed (0 failed, 0 
+errored)(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/f
+w.proto.axi.tests)
+  I fw.proto.axi.tests:   walltime  total=1529.60s  mean=109.26s  
+max=299.35s(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundi
+r/fw.proto.axi.tests)
+  I fw.proto.axi.tests:   cpu       total=0.77s  
+max=0.39s(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/
+fw.proto.axi.tests)
+  I fw.proto.axi.tests:   memory    peak-rss=20.00MB  
+sim-peak=20.00MB(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/
+rundir/fw.proto.axi.tests)
+  I fw.proto.axi.tests:   simtime   total=343ns  
+max=177ns(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/
+fw.proto.axi.tests)
+  I fw.proto.axi.tests:   slowest   xtor (299.35s), rules_pins (284.66s), 
+l1-xtor 
+(243.93s)(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/
+fw.proto.axi.tests)
+<< [1] Task fw.proto.axi.tests 20.07mS
+╭──────────────────────────── Tests (14/14 passed) ────────────────────────────╮
+│ all 14 passed                                                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-140257/results.json

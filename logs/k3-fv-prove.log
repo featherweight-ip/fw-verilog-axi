@@ -1,0 +1,20 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+  W: root task 'fw.proto.axi.fv-prove' declares no std.Result in produces:
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/flow.yaml:98
+>> [1] Task fw.proto.axi.formal.prove
+<< [1] Task fw.proto.axi.formal.prove 564.75mS
+>> [1] Task fw.proto.axi.fv-prove
+<< [1] Task fw.proto.axi.fv-prove 0.42mS
+╭───────────────────── Task Summary (Total: 2 | Done: 2) ──────────────────────╮
+│ D fw.proto.axi.formal.prove 564.75ms                                         │
+│ D fw.proto.axi.fv-prove 0.42ms                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-140253/results.json

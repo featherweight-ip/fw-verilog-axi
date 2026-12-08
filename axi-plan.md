@@ -40,7 +40,7 @@ AXI4-Stream kit (its step E2a).
 | A1 | Reproduce the analysis baseline on the pinned reference (dataset records identical) | done: 30/30 records (15 tops x baseline, composed-guards) byte-identical (§9) |
 | K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | done: signed off 2026-12-08 (§6 #4-7); valid-only rv variant fw-hdl 4c97509 |
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | done: fw-hdl 4410156; axi_cdma 6 port channels, axi_dma 9 (2 desc typed, 2 status valid-only = partial); 49 fp `pin_interface` gone; 210 pass (§9) |
-| K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | doing |
+| K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | todo |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | todo |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K1 signed off (§6 #4-7). K3 (§4 K3) with a pyslang generator instead of the weaver.
+**Resume here:** K3 done. K4 (§4 K4): load the generated `axi4.kit.json` in fw-hdl-analysis, split AXI4 buses into channels.
 
 ## §1 Ground rules for the runner
 
@@ -605,3 +605,14 @@ valid without a ready a `KitChannel(ready=None)`, `variant` "valid_only"; kit bo
 `boundaries.unknown` +1/+2): axi_dma* status groups, axi_cdma status, *_desc_mux status,
 arbiter `grant_valid`, priority_encoder `output_valid`, axi_vfifo_enc (guess: its status valid).
 fw-hdl 4c97509; 213 pass, 1 skip.
+
+### K3 done (2026-12-08)
+fw-proto-axi 0e681af: `kit` task in `src/flow.yaml` (pytask; `dfm run -j 1 kit` writes
+`axi4.kit.json` in its rundir); `fw_proto/python/tests/test_kit.py` with golden
+`golden/axi4.kit.json` (`--rev GOLDEN`; FW_PROTO_REGEN=1 refreshes); 34 python tests pass.
+fw-hdl f4739f2: `analysis/tests/fixtures/interfaces/axi4.kit.json` replaced by the generated one
+(source.rev 0e681af); `test_kits`/`test_schemas` validate it against kit.schema.json; 213 pass, 1 skip.
+Baselines (env/proto): `fv-prove` pass, `tests` 14/14, `ip` 62 tasks no failure
+(logs/k3-*.log). `ip` shows 6 warning tasks vs 3 at A0: the 3 `*-gen-img` builds were cached in
+the A0 run; their warnings are Verilator WIDTHEXPAND in generated code, not from the annotations.
+Not annotated: the rv_hold rule class (its facts come from the rv kit via `inherits`).
