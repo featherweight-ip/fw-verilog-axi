@@ -1,0 +1,25 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/python/export.envrc
+analysis/dataset/ips/verilog-axi/records/axi_register_t0@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t1@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t2@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t0@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t1@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t2@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_nolast@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_unaligned@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t0@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t1@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t2@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t0@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t1@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t2@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_nolast@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_unaligned@composed-guards.json

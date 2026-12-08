@@ -46,7 +46,7 @@ AXI4-Stream kit (its step E2a).
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
-| D2 | Survey the remaining tops; parameter variants of the slices | todo |
+| D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
 | D3 | Timing reports on more tops | todo |
 | D4 | Before/after: re-run the dataset with the kits; measured version of the "What this would have changed" table | todo |
 | X1 | Write-up, doc updates in fw-hdl-analysis and fw-proto-axi, hand-back | todo |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** D2b (parameter variants: ip.yaml entries need a distinct record name), then D3. K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
+**Resume here:** D3 (timing on more tops: `ref_reports.sh`; slices at REG_TYPE 2 can now be entries `axi_register_t2`/`axil_register_t2`). K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
 
 ## §1 Ground rules for the runner
 
@@ -549,3 +549,19 @@ attribution (follow-ups 1 and 2).
   overwrite each other. Needs an optional per-entry `name:` (record file + record `top` key
   for the summary) - a small tested tool change.
 
+### D2b (done)
+
+- fw-hdl 222b26a: ip.yaml `tops` entries take optional `name:` (default the top). Record file
+  `<name>@<variant>.json`; record gets a `name` field only when set (existing records
+  byte-identical); summary rows/variant sections keyed by name; `--top` and triage `tops:`
+  accept the module or the name; duplicate names rejected. Test `test_named_entries`.
+- Entries `axi_register_t{0,1,2}`, `axil_register_t{0,1,2}` (all five `*_REG_TYPE` = t),
+  `axi_dma_nolast` (AXIS_LAST_ENABLE=0), `axi_dma_unaligned` (ENABLE_UNALIGNED=1), both variants.
+- Results (baseline): t0: 0 regs, 0 handshakes, no matches (bypass) - as expected.
+  t1: only handshake_register (axi 25, axil 9) + recurrence (5, 5). t2: only skid_buffer
+  (axi 25, axil 9). Checked by `test_repo_register_slices`. All matches labelled by existing
+  triage globs.
+- axi_dma_nolast: handshakes 1 -> 4 (tlast gone, more valid/ready groups recognised), match
+  counts unchanged. axi_dma_unaligned: identical counts and register total (112) to default -
+  the unaligned path adds combinational shift logic, no new register shapes (guess; not
+  inspected).
