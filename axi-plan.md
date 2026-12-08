@@ -49,14 +49,14 @@ AXI4-Stream kit (its step E2a).
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
 | D3 | Timing reports on more tops | done: fw-hdl 0007730; 8 tops with reports, axi_adapter/axi_dp_ram recorded reasons (§9) |
 | D4 | Before/after: re-run the dataset with the kits; measured version of the "What this would have changed" table | done (fw-hdl 3096fd5) |
-| X1 | Write-up, doc updates in fw-hdl-analysis and fw-proto-axi, hand-back | todo |
+| X1 | Write-up, doc updates in fw-hdl-analysis and fw-proto-axi, hand-back | done: fw-hdl 757a34f, 5210511; fw-proto-axi 46ab2dc; commits per repo `logs/x1-commits.md`; awaiting owner review and push (§9 "X1 (done)") |
 
 State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <why>`.
 
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** X1 (§4 "X1 Write-up and hand-back"): fw-hdl docs (verilog-axi.md kits section -> docs/kit-results.md, dataset README), fw-proto-axi docs (overview.md, writing-a-protocol-package.md "Kit descriptor"), final status + commits per repo here, then needs-input for review.
+**Resume here:** all steps done. Waiting for the owner's review of the three `fw-verilog-axi-kits` branches and approval to push (list: `logs/x1-commits.md`, §9 "X1 (done)").
 
 ## §1 Ground rules for the runner
 
@@ -896,3 +896,18 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
 - Record `boundaries` counts kit channels under the structural label `unknown` (kit typing not
   in the record).
 - `docs/kit-results.md` (fw-hdl 3096fd5): the table measured, what the kits did not fix, K7 findings.
+
+### X1 (done)
+- fw-hdl 757a34f: `docs/analysis/verilog-axi.md` "Kits as built" paragraph under the
+  "What this would have changed here" table, linking `docs/kit-results.md`; dataset README
+  "Protocol kits" (kit channels under `unknown`, per-channel folding, `cdc_channel`,
+  wb_* unchanged). 5210511: README IP list (verilog-axi 45 records, 9 with timing).
+- fw-proto-axi 46ab2dc: `docs/overview.md` "Kit descriptor" (attribute table, `kit` task,
+  goldens, copy into fw-hdl) and Lite/Stream checkers; `docs/writing-a-protocol-package.md`
+  "10. The kit descriptor" (axi4l example, 4 steps, generator command line).
+- Hand-back (`logs/x1-commits.md`), nothing pushed:
+  - ROOT `fw-verilog-axi-kits`: 31 commits on `main` (= origin/main 39e9662).
+  - fw-hdl `fw-verilog-axi-kits`: 21 commits on `mballance/analysis` (= origin a165d17).
+  - fw-proto-axi `fw-verilog-axi-kits`: 10 commits on `main` (= origin/main 5c609f4).
+  - fw-proto-axi still builds against fw-hdl `legacy` (b190e3e, env/proto); the new fw-hdl
+    library is not used by it.
