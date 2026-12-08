@@ -41,7 +41,7 @@ AXI4-Stream kit (its step E2a).
 | K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | done: signed off 2026-12-08 (§6 #4-7); valid-only rv variant fw-hdl 4c97509 |
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | done: fw-hdl 4410156; axi_cdma 6 port channels, axi_dma 9 (2 desc typed, 2 status valid-only = partial); 49 fp `pin_interface` gone; 210 pass (§9) |
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
-| K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | in progress: part 1 (buses -> channel boundaries) fw-hdl 0d2096f; part 2 contracts todo |
+| K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | todo |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K4 part 2 (§4 K4 steps 4-5, docs/kit-data.md §6): kit facts pre-confirmed in contracts (schema `oneOf`, `confirm.kit_fact`, `kit_rev`), and the axi_register slice-stage -> channel check.
+**Resume here:** K5 (§4 K5): AXI4-Lite core first (fw-proto-axi: defs pkg, types, bundle, annotations, `axil` kit via the K3 generator, checker reusing AXI4 rv/response rules).
 
 ## §1 Ground rules for the runner
 
@@ -632,3 +632,21 @@ Per-top buses (`logs/k4-buses.py` -> `logs/k4-buses.log`): every axi_* top with 
 its buses (crossbar/interconnect/adapter/fifo/register: s_axi sub + m_axi mgr; dma/cdma/vfifo:
 m_axi mgr; axi_dp_ram: s_axi_a + s_axi_b); axil_* stay rv channels (K5). The crossbar's packed
 multi-port `s_axi_*` is one bus. 218 pass, 1 skip.
+
+### K4 part 2 (2026-12-08)
+fw-hdl 7463d79. Contract schema `$defs/fact` is `oneOf` [designer fact, kit fact `{stmt, by:
+protocol:<kit>#<id>, kit_rev, assertion?}`]; evidence kind `kit` allowed. `build_contracts` puts
+every kit port channel in the top module's contract (pre-confirmed: the match is the
+confirmation), id `<bus>.<ch>-><top>` for inputs, `<top>-><bus>.<ch>` for outputs, with its kit
+facts from `candidates.kit_fact_entry` (`kit_rev` = kit `source.rev`, or `v<version>` for the
+hand-written rv kit; `assertion` = the fact's checker carrier ref). The top gets no candidate
+annotation. `confirm.kit_fact(contract, id, kit, fact_id, kit_rev=None)` adds one by hand (id
+checked against the kit); `confirm_negative` refuses a boundary with kit facts; `_check_by` and
+the confirm CLI stay designer-only. Step 5 (cross-channel group): a cross-channel fact is written
+on each channel boundary of its group; the group itself is in the report (`kit.bus`,
+`kit.facts[].channels`), not repeated in the contract. Check written: axi_register's 5 slice
+stages (handshake_register/skid_buffer keyed on s_axi_awvalid, s_axi_wvalid, m_axi_bvalid,
+s_axi_arvalid, m_axi_rvalid) map one-to-one to aw w b ar r. Dataset re-run (both variants):
+byte-identical (the dataset does not write contracts). 223 pass, 1 skip. Not fixed: in
+axi4.kit.json `b_match` and `b_after_write` share one stmt, because both annotate one assertion
+under one comment (axi4_checker.sv near `b_ok`); the generator has no per-fact stmt.
