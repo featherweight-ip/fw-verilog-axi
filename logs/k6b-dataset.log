@@ -1,0 +1,63 @@
+analysis/dataset/ips/wb_dma/records/wb_dma_top@baseline.json
+analysis/dataset/ips/wb_dma/records/wb_dma_top@composed-guards.json
+analysis/dataset/ips/wb_conmax/records/wb_conmax_top@baseline.json
+analysis/dataset/ips/wb_conmax/records/wb_conmax_top@composed-guards.json
+Traceback (most recent call last):
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/python/bin/fw-hdl-analyze", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/cli.py", line 358, in main
+    return _dataset(args)
+           ^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/cli.py", line 98, in _dataset
+    for p in D.run(args.ip, dataset=args.dataset, tops=args.top, variant=args.variant,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/dataset.py", line 215, in run
+    rec = build_record(ip, t, variant, _build_survey(args, design), design)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/cli.py", line 223, in _build_survey
+    return build_report(design, sta=sta, regs=regs, area=area, stats=stats, provenance=prov)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/emit/report.py", line 54, in build_report
+    matches = match_all(design)
+              ^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/patterns/__init__.py", line 57, in match_all
+    out.extend(mod.match(design))
+               ^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/patterns/cdc_channel.py", line 30, in match
+    ch = sorted({lbl for lbl, _p in _kit_channels(design, path).values()})
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/patterns/handshake_register.py", line 261, in _kit_channels
+    for c, _kit, info in match_kits(design.instances[path].ports):
+                                    ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'axi_vfifo.axi_ch[0]'
+Traceback (most recent call last):
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/python/bin/fw-hdl-analyze", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/cli.py", line 358, in main
+    return _dataset(args)
+           ^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/cli.py", line 98, in _dataset
+    for p in D.run(args.ip, dataset=args.dataset, tops=args.top, variant=args.variant,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/dataset.py", line 215, in run
+    rec = build_record(ip, t, variant, _build_survey(args, design), design)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/cli.py", line 223, in _build_survey
+    return build_report(design, sta=sta, regs=regs, area=area, stats=stats, provenance=prov)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/emit/report.py", line 54, in build_report
+    matches = match_all(design)
+              ^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/patterns/__init__.py", line 57, in match_all
+    out.extend(mod.match(design))
+               ^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/patterns/cdc_channel.py", line 30, in match
+    ch = sorted({lbl for lbl, _p in _kit_channels(design, path).values()})
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl/analysis/src/fw/hdl/analysis/patterns/handshake_register.py", line 261, in _kit_channels
+    for c, _kit, info in match_kits(design.instances[path].ports):
+                                    ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'axi_vfifo.axi_ch[0]'
+analysis/dataset/summary.md

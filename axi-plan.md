@@ -43,7 +43,7 @@ AXI4-Stream kit (its step E2a).
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
-| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | in progress: K6a done (stage folding fw-hdl 0a34b0c, FIFO folding see §9 "K6a part 2"); next K6b (`axil_cdc` fixed_delay) |
+| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | in progress: K6a done (§9 "K6a part 1/2"); K6b done (`cdc_channel`, fw-hdl b25016a, §9 "K6b"); next K6c (`mmio_regfile` under rresp) |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K6b (§4 "### K6" item 2): a clock-crossed AXI-Lite channel (`axil_cdc`) no longer ruled out as `fixed_delay`. K6a (stage + FIFO folding) done: §9 "K6a part 1", "K6a part 2".
+**Resume here:** K6c (§4 "### K6" item 3): `mmio_regfile` no longer fires on a register loaded under a decode of a kit response field (`save_axi_rdata_reg` under `m_axi_rresp`). K6a, K6b done: §9 "K6a part 1", "K6a part 2", "K6b".
 
 ## §1 Ground rules for the runner
 
@@ -742,3 +742,21 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
   `rv:input`: these are routing/control FIFOs whose contents steer, not carry, the channel's
   payload. The fold is right (shared pointers); the `kit` label only says which channel the
   contents reach. Probe: `logs/k6a2-fifo-probe.py <top> <files>` (from packages/fw-hdl).
+
+### K6b (2026-12-08)
+
+- Mechanism (structural, kit-labelled): `fixed_delay.chains()` marks a chain `cdc` when its
+  head is a register clocked from another clock than the stages (both clock nodes traced to
+  comb leaves, so a port-connected clock counts as one). `fixed_delay` skips `cdc` chains (a
+  synchronizer, like a chain headed by a top input). New positive pattern `cdc_channel`
+  (`patterns/cdc_channel.py`): one match per instance that has `cdc` chains and kit channels
+  at its ports; params `channels` (kit labels), `synchronizers` [{head, stages}], `N`;
+  confidence 0.7. A cross-clock chain in an instance without kit channels is reported by
+  neither (unlabelled; not a fixed delay either).
+- Tests `test_axil_cdc_is_cdc_channel_not_fixed_delay` (axil_cdc_rd: channels s/m ar,r; heads
+  m_flag_reg, s_flag_reg; N 2) and `test_cross_clock_chain_is_no_fixed_delay` (inline
+  2-clock module: same-clock copy chain stays fixed_delay). Tests 230 pass, 1 skip.
+- Dataset re-run, all IPs both variants (`logs/k6b-dataset.log`): only axil_cdc changes,
+  4 `fixed_delay` negatives -> 2 `cdc_channel` positives (rd_inst, wr_inst). wb_dma ranking
+  unchanged. fw-hdl b25016a.
+- Triage row `fixed_delay:axil_cdc.*_flag_reg` (fp) now matches nothing: update in K6d.
