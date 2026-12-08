@@ -1,0 +1,24 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/python/export.envrc
+analysis/dataset/ips/verilog-axi/records/axi_dma@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_cdma@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_crossbar@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_interconnect@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_adapter@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_fifo@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_register@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_ram@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dp_ram@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo_raw@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_register@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_reg_if@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_cdc@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_crossbar@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_interconnect@composed-guards.json

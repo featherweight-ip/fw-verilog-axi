@@ -37,7 +37,7 @@ AXI4-Stream kit (its step E2a).
 | Step | What | State |
 |---|---|---|
 | A0 | Environment: `ivpm update -d dev`, editable installs, branches, baselines | done: analysis 202 pass/1 skip; fw-proto-axi `tests` 14/14, `ip` 1/1, `fv-prove` 1/1 (§9) |
-| A1 | Reproduce the analysis baseline on the pinned reference (dataset records identical) | todo |
+| A1 | Reproduce the analysis baseline on the pinned reference (dataset records identical) | done: 30/30 records (15 tops x baseline, composed-guards) byte-identical (§9) |
 | K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | todo |
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | todo |
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; `kit` weaver emits the descriptor | todo (after K1 sign-off) |
@@ -56,8 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** A1: `fw-hdl-analyze dataset run analysis/dataset/ips/verilog-axi/ip.yaml --src packages/verilog-axi`
-for both variants, `git diff` the records; set `source.package: verilog-axi`.
+**Resume here:** K1 (inventory, owner checkpoint) or K2 / D1 (no sign-off needed). Next runner step picks K2 or D1 while K1 waits.
 
 ## §1 Ground rules for the runner
 
@@ -485,3 +484,10 @@ attribution (follow-ups 1 and 2).
   - **`dfm run fv-prove`: pass** (1/1; sby `axi4_slice_fv` prove `abc pdr` PASS and cover PASS,
     under 1 s; `logs/a0-fw-proto-axi-fv-prove.log`).
   - Failset for all fw-proto-axi baselines: empty.
+- 2026-12-08 (A1, done): `fw-hdl-analyze dataset run analysis/dataset/ips/verilog-axi/ip.yaml`
+  (from packages/fw-hdl, under `direnv exec .` in ROOT), default and `--variant composed-guards`:
+  ~3 s each, all 30 records rewritten, `git diff` empty. Reference checkout at 516bd5d.
+  `source.package: verilog-axi` added to the ip.yaml (fw-hdl commit), so `--src` is no longer
+  needed here. Logs `logs/a1-dataset-{baseline,composed-guards}.log`.
+  - direnv approvals (`.envrc`, `env/proto/.envrc`) were found revoked at the start of the step;
+    run `direnv allow . env/proto` first each step.
