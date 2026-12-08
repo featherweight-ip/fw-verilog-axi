@@ -1,0 +1,463 @@
+# fw-verilog-axi plan: AXI protocol kits for analysis, and deeper analysis of verilog-axi
+
+Plan, 2026-12-07. This is the tracking file for the runner. Keep the §0 status table, the
+"Resume here" line and the §9 notes current after every step. A fresh session should be able
+to resume from this file alone.
+
+Starting point: `fw-hdl-analysis` `docs/analysis/verilog-axi.md` (fw-hdl, branch
+`mballance/analysis`, a165d17). Its "Protocol kits" and "Handoff to fw-verilog-axi" sections
+are the brief. Read it first. After A0 it is at
+`packages/fw-hdl/docs/analysis/verilog-axi.md`.
+
+## User benefit
+
+Today `fw-hdl-analyze` reads an AXI design as if it knew nothing about AXI, and gets the ports
+backwards:
+- every AXI master port is a `pin_interface` (timed by an external spec);
+- a flat module like `axi_cdma` has no boundaries at all;
+- one AXI port becomes one opaque boundary that bundles five channels;
+- the AXI-Stream FIFO in `axi_dma_rd` is reported as six FIFOs.
+
+With a protocol kit the tool knows what the spec already says:
+- **Ports:** `axi_dma`'s ports are 11 typed, latency-insensitive channels:
+  - 5 AXI4 channels;
+  - 2 AXI4-Stream data streams;
+  - 4 generic valid/ready descriptor and status channels.
+- **Facts:** the spec facts (payload held while `valid && !ready`, B after AW and the last W,
+  per-ID order) go into the contract already confirmed, `by: protocol:axi4`. Their SVA comes
+  from the same kit that runs in simulation and formal.
+- **Focus:** the analysis spends its findings inside the blocks (FIFO read ports, burst
+  arithmetic, FSM comb blocks), where the remaining opportunities are.
+
+The same kit serves fw-proto-axi's DV users and the fw-verilog-ethernet packet, which needs an
+AXI4-Stream kit (its step E2a).
+
+## §0 Status
+
+| Step | What | State |
+|---|---|---|
+| A0 | Environment: `ivpm update -d dev`, editable installs, branches, baselines | doing: env, installs, branches, analysis baseline (202 pass, 1 skip) done; fw-proto-axi baselines blocked on the old fw-hdl (§9) |
+| A1 | Reproduce the analysis baseline on the pinned reference (dataset records identical) | todo |
+| K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | todo |
+| K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | todo |
+| K3 | fw-proto-axi: annotations on the AXI4 core and rules; `kit` weaver emits the descriptor | todo (after K1 sign-off) |
+| K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | todo |
+| K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | todo |
+| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
+| K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
+| D1 | Triage the 15 surveyed tops (`triage.yaml`) | todo |
+| D2 | Survey the remaining tops; parameter variants of the slices | todo |
+| D3 | Timing reports on more tops | todo |
+| D4 | Before/after: re-run the dataset with the kits; measured version of the "What this would have changed" table | todo |
+| X1 | Write-up, doc updates in fw-hdl-analysis and fw-proto-axi, hand-back | todo |
+
+State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <why>`.
+
+Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
+K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
+
+**Resume here:** A0 step 4, fw-proto-axi baselines: build a separate environment for
+fw-proto-axi against fw-hdl `legacy` (see the last §9 note), then `dfm run tests`, `ip`,
+`fv-prove`.
+
+## §1 Ground rules for the runner
+
+- **Repos and git (owner decision 3).** Work in three repos:
+  - this repo;
+  - `packages/fw-proto-axi`;
+  - `packages/fw-hdl`.
+
+  In each, create the branch `fw-verilog-axi-kits` (in fw-proto-axi from `main` 5c609f4, in
+  fw-hdl from `mballance/analysis` a165d17). Commit locally at the end of each step, with a
+  message that names the step. **Never push.** Never touch other packets' checkouts
+  (`/packets/featherweight-ip/fw-proto-axi-new`, `/packets/featherweight-hdl/fw-hdl-analysis`).
+  Read them only.
+- **Other active work in fw-proto-axi.** `fw-proto-axi-new` has work that is uncommitted
+  against `main`, in the `fw_proto` weaver (`ports.py`, `role_sp.sv.j2`) and in the goldens.
+  Keep the K3/K5 weaver changes in new files (a new `kit` weaver and templates) where you can.
+  Where you must edit shared weaver files, list each edit in §9 so the owner can merge.
+- **fw-proto-axi's rule:** only `src/core` is hand-written for the protocol layer, and
+  everything else is derived (`docs/overview.md`). The descriptor is derived. The new
+  information goes in as annotations on SV the package already has.
+- **fw-hdl-analysis rules:**
+  - Records are byte-identical across runs.
+  - After any tool change, re-run both variants (`baseline`, `composed-guards`) of every IP
+    in the dataset (`wb_dma`, `wb_conmax`, `verilog-axi`), and explain each diff in §9.
+  - The wb_dma acceptance ranking must not move. Its test is in the analysis suite.
+  - Owner follow-up 4 (FSM state in `held_read` and `shared_state`) stays deferred. Do not
+    change it.
+- **Owner stops.** K1's sign-off, and any open question in §8 whose answer a step needs.
+  Use `needs-input` with the question. Do not guess.
+
+## §2 Starting point
+
+- This repo: `README.md`, `LICENSE`, and the seed `ivpm.yaml`, `.envrc` and `.gitignore`
+  (written 2026-12-07, not yet run).
+- **Reference:** verilog-axi `516bd5dadc3365b7f9e225d2af8fe0b8d804fe53` (2025-02-27, MIT,
+  deprecated upstream in favor of fpganinja/taxi; take nothing from taxi). 59 files in `rtl/`.
+- **fw-proto-axi** (`main` 5c609f4) has an AXI4 core only:
+  - `src/core`: the `fw_proto_axi4_defs_pkg` and `fw_proto_axi4_core_pkg` packages,
+    `axi4_bundle` and `axi4_types`;
+  - `src/rules`: the rule classes `axi4_rule_*`;
+  - `src/checker/axi4_checker.sv`: synthesizable assertions with assume/assert switches;
+  - wrapped reference IPs (`dfm run ip`): `axi_ram`, `axi_crossbar` and wb2axip `demofull`.
+
+  It has no AXI4-Lite and no AXI4-Stream.
+- **fw-hdl-analysis** (fw-hdl `analysis/`, package `fw-hdl-analysis`, CLI `fw-hdl-analyze`)
+  has no protocol knowledge. Pin roles come from structure only.
+  - Contracts: `emit/confirm.py` writes `boundaries[].facts` with `by:`, and `_check_by`
+    restricts its values.
+  - Dataset: `analysis/dataset/ips/verilog-axi/` holds 15 tops and seed triage.
+  - Timing: `analysis/flows/verilog_axi/ref_reports.sh`.
+- **The 11 channels on `axi_dma`'s ports** fall into three groups. The test for K2, K4 and K5
+  is to type all three:
+
+  | Group | Channels | Kit |
+  |---|---|---|
+  | `m_axi_*` | 5: AW, W, B, AR, R | AXI4 |
+  | `m_axis_read_data_t*`, `s_axis_write_data_t*` | 2 streams | AXI4-Stream |
+  | `s_axis_{read,write}_desc_*`, `m_axis_{read,write}_desc_status_*` | 4 | generic valid/ready |
+
+  The descriptor and status channels have plain `valid`/`ready` with custom payloads, and no
+  `t` prefix.
+
+## §3 Kit data: how much, and can SV carry it?
+
+The owner asked how much data the kit needs, and whether SV constructs and annotations can
+carry it. A first read of the AXI4 core (to be checked and completed in K1) says: **little,
+and nearly all of it is in the SV already.**
+
+| The analysis needs | Already in the SV core | Gap |
+|---|---|---|
+| Protocol name and roles | `(* fw_proto_bundle = "axi4", fw_roles = "mgr,sub" *)` on `axi4_bundle` | none |
+| Channels and their direction | bundle members `fw_rv_ch #(t::aw_t) aw` with `(* fw_fwd *)` / `(* fw_rev *)` | none |
+| Handshake family | the member type `fw_rv_ch` (valid/ready) | the family's facts (hold, no wait on ready, no X out of reset) belong to fw-hdl std ready/valid, not to AXI |
+| Payload fields | the structs in `axi4_types #(P)` | widths are expressions over `axi4_param_t`. Recognition needs only the names; the widths come from the pins |
+| Optional fields | `(* fw_opt = "ID_W" *)` and similar | none |
+| Pin naming | not in the core. It is fw-hdl's AMBA rule (`fw_extern_map.prefix()`, the pin shell `fw_pins`): prefix + channel + field, plus `valid`/`ready`, and `.upper()` | one bundle attribute, e.g. `fw_pin_fmt`, so that a non-AMBA kit (Wishbone) can differ. For AXI4-Stream the channel is `t` (`tvalid`, `tdata`) |
+| Spec facts and cross-channel rules | as code: the rule classes (`axi4_rule_b_order`, `_w_burst`, `_r_burst`, `_burst_legal`, `_rv_hold`, ...) and the checker's assertions | a stable id, the channels involved, a one-line statement and the spec section on each rule class and checker block. For example `(* fw_fact = "b_after_aw_wlast", fw_channels = "aw,w,b", fw_spec = "A3.3.1" *)`, with the statement taken from the doc comment |
+| Known internal shapes (register slice, burst splitter) | not protocol data | tool-side recognizers. The kit only names each channel's payload group |
+| Typed channels for scaffolding | the `axi4_types` structs | none |
+
+So the gaps are one pin-naming attribute per bundle and one fact attribute per rule or checker
+block, around 15–20 for AXI4. Nothing new has to be hand-written outside the core.
+
+The descriptor (owner decision 1) is a mechanical dump of these items. It exists so that the
+analysis does not have to elaborate class-heavy SV, which needs fw-hdl's include tree, at
+survey time.
+
+K1 also checks the alternative. fw-hdl-analysis already depends on pyslang. If parsing
+`src/core` needs only fw-hdl's include directories and is fast, the descriptor can be a cache
+of that parse rather than its own interface. K1 records which one holds.
+
+## §4 Steps
+
+### A0 Environment
+
+1. `ivpm update -d dev`, then `direnv allow`. Check that the pins hold:
+   - `packages/verilog-axi` is at `516bd5d`;
+   - `packages/fw-hdl` is on `mballance/analysis` at a165d17;
+   - `packages/fw-proto-axi` is at 5c609f4.
+
+   Fix `ivpm.yaml` if an entry is wrong (for example, whether `openroad-bin` comes in through
+   dv-flow-liborfs as it does for fw-hdl). Record each fix in §9.
+2. `pip install -e packages/fw-hdl/analysis[test]` into the ivpm venv. Check that
+   `fw-hdl-analyze --help` runs.
+3. Create the branch `fw-verilog-axi-kits` in all three repos (§1).
+4. Baselines. Record each pass/fail count in §9, with its log under `logs/`:
+   - fw-hdl-analysis: `pytest analysis/tests` (expected 192 pass, 1 skip);
+   - fw-proto-axi: `dfm run tests`, `dfm run ip`, `dfm run fv-prove`. Record pre-existing
+     failures as a failset; do not fix them.
+
+Exit: all of the above recorded.
+
+### A1 Reproduce the analysis baseline
+
+`fw-hdl-analyze dataset run analysis/dataset/ips/verilog-axi/ip.yaml --src packages/verilog-axi`,
+for both variants. Then `git diff` the records.
+
+Exit: no diff (same tool, same inputs). If there is a diff, stop and find out why before
+going on, because the D steps and K steps compare against these records.
+
+Also set `source.package: verilog-axi` in the IP's `ip.yaml`, so that `--src` is no longer
+needed under this packet.
+
+### K1 Kit data inventory **[owner checkpoint]**
+
+Write `docs/kit-data.md`. Complete the §3 table for AXI4, and add the same table for
+AXI4-Lite, AXI4-Stream and generic valid/ready. It should contain:
+- the exact annotation set: names, where each goes, and the meaning of each value;
+- the descriptor schema: JSON Schema, kept in fw-hdl-analysis (the reader owns the format),
+  with an example for AXI4;
+- the list of AXI4 facts: id, channels, statement, spec section, and the checker property or
+  rule class that carries it. Cover the checker's A3.2.1, A3.3.1, A3.4.1, A3.4.4, A5 and
+  A7.2 items and the rule classes;
+- the pyslang check from §3 (parse time, include dirs needed), and which option it supports;
+- how the contract records a kit fact: `by: protocol:axi4#<fact-id>`, and what changes in
+  `confirm.py`'s `_check_by` and the contract schema (open question Q2).
+
+Exit: the owner signs off on the annotation set, the schema and Q2. Until then do K2 and D1–D3.
+
+### K2 Generic valid/ready kit (the cheap first step)
+
+This is in fw-hdl-analysis, on the K1 draft schema.
+1. A kit loader, plus a hand-written `rv` descriptor. Mark it to be derived later from fw-hdl
+   std `fw_rv_*`, which is not this packet's repo. It holds the name templates
+   `<p>valid`/`<p>ready`/`<p>*`, with `_`-separated variants, and the family facts.
+2. Port recognition. Group module ports into candidate channels by template. Report partial
+   matches; do not guess.
+3. A recognized channel becomes a boundary at the module's ports, typed, labeled
+   `latency_insensitive` with `by: protocol:rv`. This holds for flat modules too.
+4. Recognized ports never get `pin_interface`.
+
+Tests: fixtures for a flat module and for a partial match. The wb_dma acceptance ranking must
+not change.
+
+Exit:
+- `axi_cdma` has port channels where it had 0 boundaries;
+- `axi_dma`'s 4 descriptor and status channels are typed;
+- the dataset is re-run and its diffs explained in §9.
+
+### K3 fw-proto-axi: annotations and the `kit` weaver
+
+Needs K1's sign-off.
+1. Add the annotation set to `src/core` and the rule and checker sources.
+2. Write a new `fw_proto` weaver (`kit`). It is protocol-agnostic, like the rest of
+   `fw_proto/`. It emits `<proto>.kit.json` from the annotations, with a dfm task
+   (`dfm run kit`).
+3. Add a golden test beside the existing weaver goldens, and a schema check against
+   fw-hdl-analysis's schema.
+
+Exit:
+- `dfm run kit` produces `axi4.kit.json`, valid against the schema;
+- the A0 baselines still pass: the annotations change no woven output, apart from goldens
+  that print attributes. Explain any golden that changes.
+
+### K4 fw-hdl-analysis: AXI4
+
+1. Load `axi4.kit.json`, taken from `$IVPM_PACKAGES/fw-proto-axi` or from a path.
+2. Recognize buses:
+   - the prefix (`m_axi_`, `s_axi_`, the `s00_axi_` families on the crossbar);
+   - the role from the port directions;
+   - optional fields absent or present.
+3. Split each bus into its 5 channel boundaries, typed by payload.
+4. Pre-confirm the spec facts in the contract, using the Q2 form.
+5. Record the cross-channel rules on the bus as a group of the channel boundaries.
+
+Checks:
+- `axi_register`: 1 slave bus and 1 master bus, 5 channels each. Every slice stage found
+  today maps to exactly one channel.
+- `axi_dma`: `m_axi_*` gives 5 typed channels. The 4 rv channels stay as K2 left them.
+- `axi_crossbar`: every `s*_axi`/`m*_axi` port recognized.
+
+Exit: checks pass as tests, and the dataset is re-run and explained.
+
+### K5 fw-proto-axi: AXI4-Lite and AXI4-Stream
+
+Scope (owner decision 2): cores for analysis use. Full woven APIs, transactors, rules and
+behavioral models come later.
+1. **AXI4-Lite:**
+   - core: defs pkg, types and bundle. It is AXI4 minus burst, ID, lock, cache, QoS and
+     region, with `prot` kept;
+   - annotations, and `axil4.kit.json` (or `axi4l`; pick the name in K1);
+   - a checker that reuses the AXI4 checker's rv and response rules where it can.
+2. **AXI4-Stream:**
+   - core: one channel `t`, with optional `tkeep`, `tstrb`, `tlast`, `tid`, `tdest` and
+     `tuser`;
+   - annotations, the descriptor, and a checker (rv hold, and `tkeep`/`tstrb` consistency).
+3. Each core must compile, and `dfm run woven` must still pass with the new packages in the
+   flow. If weaving them fails on a gap in the weaver, record the gap and keep the core
+   un-woven; do not change shared weaver files to force it (§1).
+4. Analysis:
+   - `axil_register`, `axil_crossbar` and `axil_cdc` recognize AXI4-Lite;
+   - `axi_dma`'s two streams recognize AXI4-Stream, so all 11 channels are typed.
+5. **Coordination.** fw-verilog-ethernet E2a expects this AXI4-Stream kit. Write its design
+   up in `docs/kit-data.md` so that packet can build on it. Ask the owner (Q6) before going
+   further than the analysis needs.
+
+Exit:
+- `axi4.kit.json`, the Lite and Stream descriptors, and the checkers build;
+- every AXI-family port on the 15 dataset tops is recognized, or listed in §9 with the reason;
+- `axi_dma` has 11 typed channels.
+
+### K6 Kit-driven corrections
+
+1. **Payload grouping (Q1).** One stage or FIFO per channel, not one per payload field:
+   - an AXI AW slice is 1 `handshake_register` match (9 today);
+   - `axi_dma_rd`'s output FIFO is 1 FIFO of an AXI-Stream beat (6 today).
+
+   Recommended split: the kit declares each channel's payload group, and the tool folds
+   matches whose registers all belong to one group. Without a kit, folding falls back to
+   shared pointers or shared enables. This overlaps owner follow-up 3. Do only the
+   kit-driven folding; leave `status_fifo` matching (a `_next`-style array) to that
+   follow-up.
+2. `axil_cdc`: the `fixed_delay` negatives no longer rule out a recognized channel. The
+   channel is labeled as a CDC'd latency-insensitive channel.
+3. `mmio_regfile` no longer fires on a register loaded under a decode of a kit response field
+   (`save_axi_rdata_reg` under `m_axi_rresp`).
+4. Update `triage.yaml`: verdicts that now hold, and rows the kit made obsolete.
+
+Exit: each change has a fixture, the wb_dma acceptance ranking is unchanged, and the dataset
+is re-run and explained.
+
+### K7 Kit SVA against the reference
+
+Check that the facts the kit marks "confirmed by the spec" hold on the reference RTL:
+1. **Simulation.** Bind the AXI4 and Lite checkers on the existing `ip` benches (`axi_ram`,
+   `axi_crossbar`). Add `axil_ram` (Lite) and `axi_register` (AXI4, all `*_REG_TYPE` values)
+   as wrapped IPs, following `docs/reference-ips.md`.
+2. **Formal** (`dv-flow-libformal`, sby):
+   - `axi_register` and `axil_register`, with the input side assumed (`ASSUME_MGR`) and the
+     output side asserted;
+   - REG_TYPE 0, 1 and 2;
+   - BMC, plus a proof where it closes.
+
+Exit:
+- all assertions hold, or any failure is explained (a kit bug or a reference behavior) and
+  logged in §9;
+- the planted-fault teeth (as in `fv-teeth`) are caught.
+
+### D1 Triage
+
+Label the matches on the 15 tops in `triage.yaml` (`tp`/`fp`/`unclear`, with a note). Start
+with these:
+- `axi_dma`: which of the 82 recurrences are real arithmetic (around 15, per the analysis
+  doc);
+- `axil_reg_if`: does `mmio_regfile` find the register file it is?
+- `axi_fifo`, `axi_ram`, `axi_vfifo_raw`, `axi_adapter` (nothing matched).
+
+Run `dataset summary`. Exit: every match on the slices, `axi_dma`, `axil_reg_if` and
+`axi_fifo` has a verdict.
+
+### D2 More tops and parameter variants
+
+1. Add the tops not yet surveyed to `ip.yaml`. Leaf tops as well as wrappers:
+   - AXI4: `axi_dma_rd`, `axi_dma_wr`, `axi_cdma_desc_mux`, `axi_dma_desc_mux`,
+     `axi_ram_{rd,wr,wr_rd}_if`, `axi_fifo_{rd,wr}`, `axi_vfifo`, `axi_vfifo_{enc,dec}`,
+     `axi_axil_adapter`;
+   - AXI4-Lite: `axil_ram`, `axil_dp_ram`, `axil_adapter`, `axil_reg_if_{rd,wr}`;
+   - others: `arbiter`, `priority_encoder`.
+
+   Record survey failures in §9.
+2. Parameter variants, if `ip.yaml` supports per-top parameters. If it does not, add that to
+   the tool in a small, tested change:
+   - `axi_register` and `axil_register` with every `*_REG_TYPE` at 0, 1 and 2. Expected: 0
+     matches all bypass, 1 all simple, 2 all skid;
+   - `axi_dma` with `AXIS_LAST_ENABLE=0` and `ENABLE_UNALIGNED=1`.
+
+Exit: the new records and the variant expectations are tests or checked records.
+
+### D3 Timing on more tops
+
+Run `ref_reports.sh` on these tops:
+- `axi_cdma`, `axi_fifo`, `axi_ram`, `axi_dp_ram`;
+- `axi_register` and `axil_register` (at REG_TYPE 2);
+- `axil_reg_if`, `axil_ram`.
+
+Store the reports under `dataset/ips/verilog-axi/reports/` (gzip), with provenance, and
+re-run the survey with them.
+
+`axi_crossbar` and `axi_adapter` do not elaborate in yosys-slang (owner follow-up 5). Spend
+at most a short investigation on a flag or a define that gets past the initial-block checks.
+Do not patch the reference. If that fails, record it and move on: the follow-up stays with
+fw-hdl-analysis.
+
+Exit: every top in the list has reports or a recorded reason, and §9 has a table of WNS, area
+and flops, with where the worst paths start, per top.
+
+### D4 Before and after
+
+Re-run every verilog-axi top with the kits, and run `dataset summary`. Write
+`docs/kit-results.md`. It contains the analysis doc's "What this would have changed here"
+table as measured: each row has the before, the after, and the evidence (record key or
+test). Note what the kit did not fix, which is tool work: block-granular recurrence and timing
+attribution (follow-ups 1 and 2).
+
+### X1 Write-up and hand-back
+
+- In fw-hdl (branch): add a section to `docs/analysis/verilog-axi.md` on kits as built,
+  pointing to `docs/kit-results.md`, and update the dataset README.
+- In fw-proto-axi (branch): add a "Kit descriptor" section to `docs/overview.md` and
+  `docs/writing-a-protocol-package.md` (annotations, the weaver, the Lite and Stream cores).
+- In this repo: write the final status and the list of commits per repo for the owner to
+  push. Then `needs-input` for review.
+
+## §5 Out of scope (unless the owner adds it)
+
+- Owner follow-ups 1–5 in fw-hdl-analysis:
+  - register-granular recurrence;
+  - timing attribution;
+  - `status_fifo` matching;
+  - FSM state in `held_read` and `shared_state` (deferred by the owner);
+  - the crossbar elaboration beyond D3's short look.
+- Full AXI4-Lite and AXI4-Stream kits (woven APIs, transactors, rules, behavioral models).
+- A Wishbone kit, which the analysis doc names as the natural second kit.
+- Re-implementing any verilog-axi block in fw-hdl.
+
+## §6 Decisions (owner)
+
+| # | Decision | Date |
+|---|---|---|
+| 1 | Use a descriptor derived from the SV core ("fine for a start"). The owner asked how much data it needs and whether SV constructs and annotations can carry it. §3 answers this, and K1 confirms the answer | 2026-12-07 |
+| 2 | Scope: AXI4-Lite and AXI4-Stream cores in fw-proto-axi for analysis use. Full kits come later | 2026-12-07 |
+| 3 | Code changes go into ivpm checkouts in `packages/`, on branch `fw-verilog-axi-kits` in each repo, committed locally and never pushed | 2026-12-07 |
+
+## §7 Owner checkpoints
+
+- **K1:** the annotation set, the descriptor schema and the contract `by:` form (Q2).
+- **X1:** review the branches before pushing.
+
+## §8 Open questions
+
+- **Q1.** Does payload grouping belong in the kit or in the tool's folding? The
+  recommendation is both: the kit declares the groups and the tool folds by them (K6).
+- **Q2.** How is a kit fact recorded in a contract? The recommendation is
+  `by: protocol:<kit>#<fact-id>`, with the SVA reference in `assertion`. It is settled at K1.
+- **Q3.** Should the generic valid/ready descriptor eventually be derived from fw-hdl std
+  (`fw_rv_*`) by the same weaver moved into fw-hdl? Not needed in this packet.
+- **Q4.** The kit weaver lives in `fw_proto/`, which is meant to move to fw-hdl. Is that the
+  right home for now? It is assumed yes.
+- **Q5.** fw-proto-axi-new's uncommitted weaver changes and this branch have to be merged by
+  the owner. The §9 notes list the shared files touched.
+- **Q6.** Should the AXI4-Stream core be built further for fw-verilog-ethernet E2a in this
+  packet, or there?
+
+## §9 Notes (newest last)
+
+- 2026-12-07: plan written. Seeded `ivpm.yaml` (verilog-axi pinned to 516bd5d; fw-proto-axi
+  `main`; fw-hdl `mballance/analysis`; liborfs, sky130 PDK, yosys, verilator), `.envrc`
+  (from fw-wb-dma-setup) and `.gitignore` (`/packages`, `rundir/`). `ivpm update` has not been
+  run yet: that is A0.
+- 2026-12-07 (A0, part 1):
+  - `ivpm update -d dev` ok (`logs/a0-ivpm-update.log`). No `ivpm` on PATH before the
+    first update; it was run with another packet's `ivpm` binary (2.44.0), read-only use.
+    Afterwards `packages/python/bin/ivpm` exists. Pins hold: verilog-axi 516bd5d, fw-hdl
+    `mballance/analysis` a165d17, fw-proto-axi `main` 5c609f4. `openroad-bin` and the sky130
+    PDK came in; no `ivpm.yaml` fix needed.
+  - `uv pip install -e packages/fw-hdl/analysis[test]` ok; `fw-hdl-analyze --help` runs.
+    The liborfs sub-packages (`dv-flow-liborfs`, `-sky130hd`) are not installed by ivpm:
+    `uv pip install --no-deps -e` them by hand (not `--offline`: it fails).
+  - Branch `fw-verilog-axi-kits` created in this repo, fw-hdl and fw-proto-axi.
+  - fw-hdl-analysis tests look for the reference IPs under fw-hdl's own `packages/`.
+    Symlinks `packages/fw-hdl/packages/{wb_dma,wb_conmax,verilog-axi}` → `../../<ip>`
+    (git-ignored there). Without them 56 tests skip.
+  - `test_reports_parse.py::test_orfs_report_log` failed: its fixture
+    `analysis/tests/fixtures/reports/wb_dma/orfs_ref/1_report.log` was never committed
+    (fw-hdl's `.gitignore` has `*.log`). Copied from the fw-hdl-analysis packet's tree
+    (read-only) and force-added: fw-hdl commit 6ab8a8d on `fw-verilog-axi-kits`. **Owner:
+    the same fix is needed on `mballance/analysis`.**
+  - Analysis baseline: **202 passed, 1 skipped** (plan said 192/1; the suite has grown).
+    Log `logs/a0-pytest-analysis.log`. Run under `direnv exec .`.
+  - **fw-proto-axi baselines blocked.** fw-proto-axi 5c609f4 is built on the *old* fw-hdl
+    SV library (`fw-hdl.hdl.rv-src`, python `fw.hdl.dfm_ext` with `fw.hdl.spl.*`).
+    fw-hdl `main` moved that library to branch `legacy` (2df9eb9, "Move the old front end
+    to branch `legacy`"; `legacy` = b190e3e); `mballance/analysis` is on the new layout. So
+    fw-proto-axi `main` does not load against fw-hdl `main` either (fw-proto-axi-new still
+    has the pre-move fd1d7e4). Tried: a worktree `packages/fw-hdl-legacy` (detached at
+    b190e3e) and a package map `packages/fw-proto-axi/packages/dv-flow-package-map.yaml`
+    pointing `fw-hdl` at it: the SV tasks resolve, but dfm still fails on
+    `fw.hdl.spl.Integrate/Partition`, `synth.xls.Codegen`, `zuspec.xls.Signature`
+    (python plugins from the old `fw_hdl` package, `dv-flow-libsynth`, `zuspec-be-xls`; the
+    venv has the new `fw_hdl`). Next: a second ivpm environment for fw-proto-axi (its own
+    venv, fw-hdl at `legacy`), see the memento. This also bears on K3/K5: fw-proto-axi's
+    weaver work runs against old fw-hdl.

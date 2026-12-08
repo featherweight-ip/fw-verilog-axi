@@ -1,0 +1,38 @@
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/export.envrc
+  E: failed to resolve task-uses fw.hdl.spl.Partition.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl-legacy/tests/xls/co
+mpose/flow.yaml:23:5
+failed to resolve task-uses fw.hdl.spl.Partition.
+  E: failed to resolve task-uses synth.xls.Codegen.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl-legacy/tests/xls/co
+mpose/flow.yaml:30:5
+failed to resolve task-uses synth.xls.Codegen.
+  E: failed to resolve task-uses zuspec.xls.Signature.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl-legacy/tests/xls/co
+mpose/flow.yaml:36:5
+failed to resolve task-uses zuspec.xls.Signature.
+  E: failed to resolve task-uses fw.hdl.spl.Integrate.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl-legacy/tests/xls/co
+mpose/flow.yaml:40:5
+failed to resolve task-uses fw.hdl.spl.Integrate.
+  E: failed to find task fw.hdl.spl.Partition
+    /packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-libproject/src/dv_
+flow/libproject/spl/utils/flow.yaml:84:7
+  E: failed to find task synth.xls.Codegen
+    /packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-libproject/src/dv_
+flow/libproject/spl/utils/flow.yaml:90:7
+  E: failed to find task zuspec.xls.Signature
+    /packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-libproject/src/dv_
+flow/libproject/spl/utils/flow.yaml:98:7
+  E: failed to find task fw.hdl.spl.Integrate
+    /packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-libproject/src/dv_
+flow/libproject/spl/utils/flow.yaml:102:7
+Error(s) encountered while loading package definition

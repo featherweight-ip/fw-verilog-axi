@@ -1,0 +1,51 @@
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/export.envrc
+  E: Package-map file 
+/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/packages/dv-flow-
+package-map.yaml not found
+  E: Import file fw-hdl not found
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/flow.yaml
+  E: failed to find task 'fw-hdl.hdl.sv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/fw_proto/flow
+.yaml:9:5
+  E: failed to find task 'fw-hdl.hdl.sv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/src/flow.yaml
+:59:5
+  E: failed to find task 'fw-hdl.hdl.rv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/src/flow.yaml
+:59:5
+  E: failed to find task 'fw-hdl.hdl.sv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/src/flow.yaml
+:69:5
+  E: failed to find task 'fw-hdl.hdl.sv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/src/flow.yaml
+:78:5
+  E: failed to find task 'fw-hdl.hdl.sv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/flow.ya
+ml:115:5
+  E: failed to find task 'fw-hdl.hdl.rv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/flow.ya
+ml:115:5
+  E: failed to find task 'fw-hdl.hdl.sv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/flow.ya
+ml:152:5
+  E: failed to find task 'fw-hdl.hdl.rv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/flow.ya
+ml:152:5
+  E: failed to find task 'fw-hdl.hdl.rv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/formal/
+flow.yaml:57:5
+  E: failed to find task 'fw-hdl.hdl.rv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/formal/
+flow.yaml:65:5
+  E: failed to find task 'fw-hdl.hdl.rv-src'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/formal/
+flow.yaml:75:5
+Error(s) encountered while loading package definition

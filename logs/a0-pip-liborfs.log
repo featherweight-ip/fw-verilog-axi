@@ -1,0 +1,13 @@
+Using Python 3.12.16 environment at: packages/python
+Resolved 2 packages in 2ms
+   Building dv-flow-liborfs @ file:///packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-liborfs/packages/dv-flow-liborfs
+   Building dv-flow-liborfs-sky130hd @ file:///packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-liborfs/packages/dv-flow-liborfs-sky130hd
+      Built dv-flow-liborfs-sky130hd @ file:///packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-liborfs/packages/dv-flow-liborfs-sky130hd
+      Built dv-flow-liborfs @ file:///packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-liborfs/packages/dv-flow-liborfs
+Prepared 2 packages in 1.56s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 2 packages in 14ms
+ + dv-flow-liborfs==0.0.1 (from file:///packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-liborfs/packages/dv-flow-liborfs)
+ + dv-flow-liborfs-sky130hd==0.0.1 (from file:///packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-liborfs/packages/dv-flow-liborfs-sky130hd)

@@ -1,0 +1,13 @@
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/export.envrc
+........................................................................ [ 35%]
+.............................................................s.......... [ 70%]
+...........................................................              [100%]
+202 passed, 1 skipped in 59.70s

@@ -216,3 +216,14 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+
+# IVPM output (anchored: packages may be a symlink)
+/packages
+rundir/
+
+# Agent skill links (written by ivpm) and local agent settings
+/.agents/
+/.cursor/
+/.claude/
+# Packet runner state
+/.wpk/

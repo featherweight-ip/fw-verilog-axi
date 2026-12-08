@@ -1,0 +1,78 @@
+$schema: https://fvutils.github.io/ivpm/ivpm.schema.json
+
+# fw-verilog-axi: protocol-kit support for AXI4 / AXI4-Lite / AXI4-Stream
+# (fw-proto-axi) and further fw-hdl-analysis work on alexforencich/verilog-axi.
+# Plan: axi-plan.md. Step A0 runs `ivpm update -d dev` and checks this file.
+package:
+  name: fw-verilog-axi
+  license: Apache-2.0
+  default-dep-set: dev
+
+  dep-sets:
+  - name: use
+    description: What a consumer needs (the protocol kit).
+    deps:
+    - name: fw-proto-axi
+      url: https://github.com/featherweight-ip/fw-proto-axi.git
+      dep-set: use
+
+  - name: dev
+    description: The kit and the analysis tool as editable checkouts, the reference, tools.
+    uses: [use]
+    deps:
+    # Editable: kit work lands here on branch fw-verilog-axi-kits (from main 5c609f4).
+    # dep-set dev brings sv-weave, jinja2, dv-flow libs, svunit, yosys.
+    - name: fw-proto-axi
+      url: https://github.com/featherweight-ip/fw-proto-axi.git
+      dep-set: dev
+
+    # Editable: fw-hdl-analysis is fw-hdl's analysis/ subdirectory (not installed by
+    # ivpm; A0 does `pip install -e packages/fw-hdl/analysis`). Work lands on branch
+    # fw-verilog-axi-kits, from mballance/analysis (a165d17).
+    - name: fw-hdl
+      url: https://github.com/featherweight-hdl/fw-hdl.git
+      branch: mballance/analysis
+      dep-set: default-dev
+
+    # The reference, pinned: the commit docs/analysis/verilog-axi.md and the
+    # fw-hdl-analysis dataset (analysis/dataset/ips/verilog-axi/ip.yaml) used.
+    # Listed in the root so this pin wins over fw-proto-axi's unpinned entry.
+    - name: verilog-axi
+      description: Alex Forencich's AXI4/AXI4-Lite/AXI4-Stream RTL (MIT).
+      url: https://github.com/alexforencich/verilog-axi.git
+      commit: 516bd5dadc3365b7f9e225d2af8fe0b8d804fe53
+      type: raw
+      cache: true
+
+    # Flow
+    - name: dv-flow-mgr
+      url: https://github.com/dv-flow/dv-flow-mgr.git
+      dep-set: default-dev
+    - name: dv-flow-libhdlsim
+      url: https://github.com/dv-flow/dv-flow-libhdlsim.git
+      dep-set: default-dev
+    - name: dv-flow-libformal
+      url: https://github.com/dv-flow/dv-flow-libformal.git
+      dep-set: default-dev
+
+    # Timing reports (analysis/flows/verilog_axi/ref_reports.sh): yosys + yosys-slang,
+    # OpenSTA from dv-flow-liborfs's openroad-bin, sky130hd liberty.
+    - name: dv-flow-liborfs
+      url: https://github.com/dv-flow/dv-flow-liborfs.git
+      dep-set: default-dev
+    - name: openroad-pdk-sky130
+      url: https://github.com/EDAPack/openroad-bin
+      src: gh-rls
+      file: openroad-pdk-sky130.tar.gz
+      dep-set: default-dev
+      cache: true
+      prerelease: true
+    - name: yosys
+      src: gh-rls
+      url: https://github.com/edapack/yosys-bin
+      cache: true
+      dep-set: default
+    - name: verilator
+      src: gh-rls
+      url: https://github.com/edapack/verilator-bin
+      cache: true
