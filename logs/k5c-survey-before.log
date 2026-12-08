@@ -1,0 +1,35 @@
+arbiter                {'rv': 1}
+axi_adapter            {'axi4': 10}
+axi_axil_adapter       {'rv': 5, 'axi4': 5}
+axi_cdma               {'axi4': 5, 'rv': 2}
+axi_cdma_desc_mux      {'rv': 4}
+axi_crossbar           {'axi4': 10}
+axi_dma                {'axi4': 5, 'rv': 6}
+axi_dma_desc_mux       {'rv': 4}
+axi_dma_rd             {'axi4': 2, 'rv': 3}
+axi_dma_wr             {'axi4': 3, 'rv': 3}
+axi_dp_ram             {'axi4': 10}
+axi_fifo               {'axi4': 10}
+axi_fifo_rd            {'axi4': 4}
+axi_fifo_wr            {'axi4': 6}
+axi_interconnect       {'axi4': 10}
+axi_ram                {'axi4': 5}
+axi_ram_rd_if          {'rv': 1, 'axi4': 2}
+axi_ram_wr_if          {'axi4': 3}
+axi_ram_wr_rd_if       {'rv': 1, 'axi4': 5}
+axi_register           {'axi4': 10}
+axi_vfifo              {'axi4': 5, 'rv': 2}
+axi_vfifo_dec          {'rv': 3}
+axi_vfifo_enc          {'rv': 2}
+axi_vfifo_raw          {'rv': 3, 'axi4': 5}
+axil_adapter           {'rv': 10}
+axil_cdc               {'rv': 10}
+axil_crossbar          {'rv': 10}
+axil_dp_ram            {'rv': 10}
+axil_interconnect      {'rv': 10}
+axil_ram               {'rv': 5}
+axil_reg_if            {'rv': 5}
+axil_reg_if_rd         {'rv': 2}
+axil_reg_if_wr         {'rv': 3}
+axil_register          {'rv': 10}
+priority_encoder       {'rv': 1}

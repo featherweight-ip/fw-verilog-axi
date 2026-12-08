@@ -1,0 +1,44 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/python/export.envrc
+arbiter                {'rv': 1}
+axi_adapter            {'axi4': 10}
+axi_axil_adapter       {'axi4l': 5, 'axi4': 5}
+axi_cdma               {'axi4': 5, 'rv': 2}
+axi_cdma_desc_mux      {'rv': 4}
+axi_crossbar           {'axi4': 10}
+axi_dma                {'axi4': 5, 'axi4s': 2, 'rv': 4}
+axi_dma_desc_mux       {'rv': 4}
+axi_dma_rd             {'axi4': 2, 'axi4s': 1, 'rv': 2}
+axi_dma_wr             {'axi4': 3, 'rv': 2, 'axi4s': 1}
+axi_dp_ram             {'axi4': 10}
+axi_fifo               {'axi4': 10}
+axi_fifo_rd            {'axi4': 4}
+axi_fifo_wr            {'axi4': 6}
+axi_interconnect       {'axi4': 10}
+axi_ram                {'axi4': 5}
+axi_ram_rd_if          {'rv': 1, 'axi4': 2}
+axi_ram_wr_if          {'axi4': 3}
+axi_ram_wr_rd_if       {'rv': 1, 'axi4': 5}
+axi_register           {'axi4': 10}
+axi_vfifo              {'axi4': 5, 'axi4s': 2}
+axi_vfifo_dec          {'rv': 2, 'axi4s': 1}
+axi_vfifo_enc          {'rv': 1, 'axi4s': 1}
+axi_vfifo_raw          {'rv': 3, 'axi4': 5}
+axil_adapter           {'axi4l': 10}
+axil_cdc               {'axi4l': 10}
+axil_crossbar          {'axi4l': 10}
+axil_dp_ram            {'axi4l': 10}
+axil_interconnect      {'axi4l': 10}
+axil_ram               {'axi4l': 5}
+axil_reg_if            {'axi4l': 5}
+axil_reg_if_rd         {'axi4l': 2}
+axil_reg_if_wr         {'axi4l': 3}
+axil_register          {'axi4l': 10}
+priority_encoder       {'rv': 1}

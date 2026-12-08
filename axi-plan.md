@@ -42,7 +42,7 @@ AXI4-Stream kit (its step E2a).
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | done: fw-hdl 4410156; axi_cdma 6 port channels, axi_dma 9 (2 desc typed, 2 status valid-only = partial); 49 fp `pin_interface` gone; 210 pass (§9) |
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
-| K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | K5a done (fw-proto-axi 46f37a4); K5b done (39cf06e); K5c todo |
+| K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K5c (§4 K5 item 4): fw-hdl ships the `axi4l` and `axi4s` kits (copies of the fw-proto-axi goldens) in `analysis/src/fw/hdl/analysis/kits/`, recognizes AXI4-Lite and AXI4-Stream ports (axil_* tops, axi_dma's two streams); dataset re-run. §9 "K5a", "K5b".
+**Resume here:** K6 (§4 "### K6 Kit-driven corrections"): start with item 1, payload grouping (fold `handshake_register`/FIFO matches whose registers all belong to one kit channel). K5 done: §9 "K5a", "K5b", "K5c".
 
 ## §1 Ground rules for the runner
 
@@ -687,3 +687,19 @@ IHI0051A; not mgr/sub). Files: `src/core/fw_proto_axi4s_{defs,core}_pkg.sv`, `ax
 - Checks run: verilator lint (checker; core pkg with fw_hdl_pkg/fw_proto_pkg), sv2v -DFORMAL, fw-hdl
   schema validation, sim with planted faults (`logs/k5b-axi4s-tb.sv`: reset, keep_strb, hold, no-TREADY
   all counted as expected), `dfm run kit` (3 kits), `dfm run woven` passes.
+
+### K5c (2026-12-08)
+
+fw-hdl 0160cf5. Ships `kits/axi4l.kit.json`, `kits/axi4s.kit.json` (golden copies, rev 39cf06e; also in
+`tests/fixtures/interfaces/`). `kit_boundaries` default kits `("axi4", "axi4l", "axi4s", "rv")`: the fuller
+kit first, so an AXI4 bus (which has every AXI4-Lite field) stays axi4. `match_bus` changes:
+- bus prefix must end in `_` ('outvalid' is not axi4s bus 'ou');
+- a kit channel with no required field (axi4s `t`) takes a channel only if every payload pin is a kit
+  field. Not applied to other kits: axi_vfifo's reset `m_axi_rst` lands in the `m_axi_r` payload, and the
+  general rule lost that read group;
+- `_groups` skips facts over both `b` and `r` (axi4l `no_exokay`), as over `aw` and `ar` before.
+Result (`logs/k5c-survey.log`, before: `k5c-survey-before.log`, script `logs/k5c-survey.py`): all 10 axil_*
+tops are axi4l only; axi_axil_adapter 5 axi4 + 5 axi4l; axi4s channels on axi_dma (2), dma_rd/wr, vfifo
+(2), vfifo_enc/dec; axi_dma = 11 typed channels (5 axi4, 2 axi4s, 4 rv). Per top, axi4 count and total
+channel count unchanged on all 35 tops. Dataset records unchanged (they count boundaries, and each channel
+is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).

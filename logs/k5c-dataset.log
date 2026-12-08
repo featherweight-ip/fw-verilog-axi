@@ -1,0 +1,100 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/python/export.envrc
+analysis/dataset/ips/verilog-axi/records/axi_dma@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_cdma@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_crossbar@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_interconnect@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_adapter@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_fifo@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_register@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_ram@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dp_ram@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo_raw@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_register@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_reg_if@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_cdc@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_crossbar@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_interconnect@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_rd@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_wr@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_cdma_desc_mux@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_desc_mux@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_ram_rd_if@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_ram_wr_if@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_ram_wr_rd_if@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_fifo_rd@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_fifo_wr@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo_enc@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo_dec@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_axil_adapter@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_ram@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_dp_ram@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_adapter@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_reg_if_rd@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_reg_if_wr@baseline.json
+analysis/dataset/ips/verilog-axi/records/arbiter@baseline.json
+analysis/dataset/ips/verilog-axi/records/priority_encoder@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t0@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t1@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t2@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t0@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t1@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t2@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_nolast@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_unaligned@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_ram_a8@baseline.json
+analysis/dataset/ips/verilog-axi/records/axil_ram_a8@baseline.json
+analysis/dataset/ips/verilog-axi/records/axi_dma@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_cdma@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_crossbar@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_interconnect@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_adapter@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_fifo@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_register@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_ram@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dp_ram@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo_raw@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_register@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_reg_if@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_cdc@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_crossbar@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_interconnect@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_rd@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_wr@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_cdma_desc_mux@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_desc_mux@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_ram_rd_if@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_ram_wr_if@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_ram_wr_rd_if@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_fifo_rd@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_fifo_wr@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo_enc@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_vfifo_dec@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_axil_adapter@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_ram@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_dp_ram@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_adapter@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_reg_if_rd@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_reg_if_wr@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/arbiter@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/priority_encoder@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t0@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t1@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_register_t2@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t0@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t1@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_register_t2@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_nolast@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_dma_unaligned@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axi_ram_a8@composed-guards.json
+analysis/dataset/ips/verilog-axi/records/axil_ram_a8@composed-guards.json
+analysis/dataset/summary.md
