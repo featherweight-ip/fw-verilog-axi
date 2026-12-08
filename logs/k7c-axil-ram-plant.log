@@ -1,0 +1,6 @@
+== +plant
+[axil_ram] checks=1856 errors=20
+[30275000] %Fatal: axil_ram_tb.sv:151: Assertion failed in axil_ram_tb.unnamedblk1: [axil_ram] FAIL (20 errors)
+== +plant_chk
+[axil_ram] checks=1856 errors=1845
+[30275000] %Fatal: axil_ram_tb.sv:151: Assertion failed in axil_ram_tb.unnamedblk1: [axil_ram] FAIL (1845 errors)

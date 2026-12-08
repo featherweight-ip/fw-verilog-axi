@@ -44,7 +44,7 @@ AXI4-Stream kit (its step E2a).
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | done: K6a (§9 "K6a part 1/2"), K6b (fw-hdl b25016a), K6c (fw-hdl 155d28a), K6d triage (fw-hdl 52350f4, §9 "K6d") |
-| K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | doing: K7a survey (§9 "K7a"); K7b sim binds done (fw-proto-axi 142dc83); K7c new IPs, K7d formal todo |
+| K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | doing: K7a survey, K7b sim binds (fw-proto-axi 142dc83), K7c axi_register + axil_ram (64d4dad, 70502dd) done; K7d formal todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
 | D3 | Timing reports on more tops | done: fw-hdl 0007730; 8 tops with reports, axi_adapter/axi_dp_ram recorded reasons (§9) |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K7c (§9 "K7a", "K7b"): wrap `axi_register` (AXI4, REG_TYPE 0/1/2) like `axi_crossbar` with `IP_AXI_PIN_CHK` on both ports; `axil_ram` as a plain SV bench with `axi4l_checker`. Then K7d (formal on axi/axil_register).
+**Resume here:** K7d (plan in §9 "K7a"): formal on axi_register and axil_register against the checkers, planted faults caught. Note §9 "K7c": axil_ram answers in the handshake cycle (A3.3.1 deviation); check whether axil_register does too before expecting a clean proof.
 
 ## §1 Ground rules for the runner
 
@@ -842,3 +842,23 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
 - Not re-run: `ip.demofull`, `ip.presets` (no file they use changed). docs/reference-ips.md
   "Adding an IP" step 6 describes the checker bind.
 
+### K7c (new IPs under checkers)
+- K7c1, fw-proto-axi 64d4dad: `tests/ip/axi_register`: one image, `reg_sys` with three
+  `axi_register` instances side by side, every `*_REG_TYPE` = 0, 1, 2 (per-instance `reg_type`
+  in `reg_rtl::extern_map`); netlist ref `tests/ip/axi_register/reg_sys_ref.sv` generated from
+  the field list, matches; synth ok. `ip.axi-register` in the `ip` root.
+  `dfm run -j 1 ip.axi-register`: PASS, 423 data checks, 0 checker failures. `+plant` 3 errors;
+  `+plant_chk` fails on all 6 ports (logs/k7c-*.log).
+- K7c2, fw-proto-axi 70502dd: `tests/ip/axil_ram/axil_ram_tb.sv` (plain SV, random Lite manager,
+  reference memory, PIPELINE_OUTPUT 0 and 1, `axi4l_checker` COUNT_ONLY); `ip.axil-ram` in the `ip`
+  root. Debug checker printing the failing line: `logs/k7c-axi4l_checker_dbg.sv`.
+- **Finding: axil_ram breaks A3.3.1.** Its write FSM sets awready, wready and bvalid from the same
+  `*_next` (axil_ram.v, write `always @*`), so BVALID rises in the cycle AW/W are accepted; at
+  PIPELINE_OUTPUT=0 RVALID rises with ARREADY the same way. The response is up before the handshake
+  it answers completes. Data is still correct. The checker's b_after_write / r_after_read flag it once
+  per such cycle. The bench counts those cycles itself (`n_early`: awvalid&&awready, or PIPE 0
+  arvalid&&arready) and requires sub-side failures == n_early, mgr-side == 0.
+  PASS 1856 data checks; PIPE0 0/833 (833 early), PIPE1 0/464 (464 early) (logs/k7c-axil-ram.log).
+  Teeth on the dfm image: +plant 20 errors, +plant_chk 1845 (logs/k7c-axil-ram-plant.log).
+  Open for the owner: the kit's b_after_write / r_after_read facts are false for axil_ram, which
+  matters if the analysis (D4) trusts them on this top.

@@ -1,0 +1,69 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+>> [1] Task fw.proto.axi.ip.axil-ram-rtl
+<< [1] Task fw.proto.axi.ip.axil-ram-rtl 3.43mS
+>> [1] Task fw.proto.axi.ip.axil-ram-tb
+<< [1] Task fw.proto.axi.ip.axil-ram-tb 1.47mS
+>> [1] Task fw.proto.axi.ip.axil-ram-img
+  W fw.proto.axi.ip.axil-ram-img: [IMPLICITSTATIC] Variable's lifetime 
+implicitly set to static (IEEE 1800-2023 6.21)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axil
+_ram/axil_ram_tb.sv:120:26
+  W fw.proto.axi.ip.axil-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 10 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 12 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axil_ram.v:89:49
+  W fw.proto.axi.ip.axil-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 10 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 12 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axil_ram.v:90:49
+  W fw.proto.axi.ip.axil-ram-img: [IMPLICITSTATIC] Variable's lifetime 
+implicitly set to static (IEEE 1800-2023 6.21)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axil
+_ram/axil_ram_tb.sv:120:26
+  W fw.proto.axi.ip.axil-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 10 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 12 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axil_ram.v:89:49
+  W fw.proto.axi.ip.axil-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 10 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 12 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axil_ram.v:90:49
+<< [1] Task fw.proto.axi.ip.axil-ram-img 3.10s
+>> [1] Task fw.proto.axi.ip.axil-ram-run
+<< [1] Task fw.proto.axi.ip.axil-ram-run 8.43mS
+>> [1] Task fw.proto.axi.ip.axil-ram
+<< [1] Task fw.proto.axi.ip.axil-ram 0.54mS
+╭────── Task Summary (Total: 13 | Up-to-date: 8 | Done: 4 | Warnings: 1) ──────╮
+│ D fw.proto.axi.ip.axil-ram-rtl 3.43ms                                        │
+│ D fw.proto.axi.ip.axil-ram-tb 1.47ms                                         │
+│ W fw.proto.axi.ip.axil-ram-img 3.10s                                         │
+│   W: [IMPLICITSTATIC] Variable's lifetime implicitly set to static (IEEE     │
+│ 1800-2023 6.21)                                                              │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 10 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 12 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 10 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 12 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [IMPLICITSTATIC] Variable's lifetime implicitly set to static (IEEE     │
+│ 1800-2023 6.21)                                                              │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 10 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 12 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 10 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 12 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│ D fw.proto.axi.ip.axil-ram-run 8.43ms                                        │
+│ D fw.proto.axi.ip.axil-ram 0.54ms                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-150842/results.json
