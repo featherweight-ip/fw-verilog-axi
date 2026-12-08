@@ -1,38 +1,147 @@
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/packages.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/openroad-bin/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/iverilog/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/xezim/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/nextpnr/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/verilator/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/yosys/export.envrc
-[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/packages/python/export.envrc
-  E: failed to resolve task-uses fw.hdl.spl.Partition.
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl-legacy/tests/xls/co
-mpose/flow.yaml:23:5
-failed to resolve task-uses fw.hdl.spl.Partition.
-  E: failed to resolve task-uses synth.xls.Codegen.
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl-legacy/tests/xls/co
-mpose/flow.yaml:30:5
-failed to resolve task-uses synth.xls.Codegen.
-  E: failed to resolve task-uses zuspec.xls.Signature.
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl-legacy/tests/xls/co
-mpose/flow.yaml:36:5
-failed to resolve task-uses zuspec.xls.Signature.
-  E: failed to resolve task-uses fw.hdl.spl.Integrate.
-    /packets/featherweight-ip/fw-verilog-axi/packages/fw-hdl-legacy/tests/xls/co
-mpose/flow.yaml:40:5
-failed to resolve task-uses fw.hdl.spl.Integrate.
-  E: failed to find task fw.hdl.spl.Partition
-    /packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-libproject/src/dv_
-flow/libproject/spl/utils/flow.yaml:84:7
-  E: failed to find task synth.xls.Codegen
-    /packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-libproject/src/dv_
-flow/libproject/spl/utils/flow.yaml:90:7
-  E: failed to find task zuspec.xls.Signature
-    /packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-libproject/src/dv_
-flow/libproject/spl/utils/flow.yaml:98:7
-  E: failed to find task fw.hdl.spl.Integrate
-    /packets/featherweight-ip/fw-verilog-axi/packages/dv-flow-libproject/src/dv_
-flow/libproject/spl/utils/flow.yaml:102:7
-Error(s) encountered while loading package definition
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/export.envrc
+[0mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/export.envrc
+>> [1] Task fw.proto.axi.suites.rv-orig-run
+<< [1] Task fw.proto.axi.suites.rv-orig-run 234.50mS
+>> [1] Task fw.proto.axi.suites.rv-pilot-run
+<< [2] Task fw.proto.axi.suites.rv-pilot-run 237.35mS
+>> [1] Task fw.proto.axi.suites.types-run
+>> [2] Task fw.proto.axi.suites.rv-pilot
+<< [2] Task fw.proto.axi.suites.types-run 138.94mS
+<< [2] Task fw.proto.axi.suites.rv-pilot 1.06s
+>> [1] Task fw.proto.axi.suites.weave-run
+>> [2] Task fw.proto.axi.suites.types
+  I fw.proto.axi.suites.types: SVUnit pass: 7 of 7 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.types)
+<< [2] Task fw.proto.axi.suites.types 26.61mS
+>> [2] Task fw.proto.axi.suites.bundle-run
+<< [2] Task fw.proto.axi.suites.weave-run 36.20mS
+<< [2] Task fw.proto.axi.suites.bundle-run 484.59mS
+>> [1] Task fw.proto.axi.suites.l2-img.xtor
+>> [2] Task fw.proto.axi.suites.l2-mem-img.xtor
+>> [3] Task fw.proto.axi.suites.l1-img.tlm
+>> [4] Task fw.proto.axi.suites.rules-teeth-img.tlm
+>> [5] Task fw.proto.axi.suites.l2-img.tlm
+>> [6] Task fw.proto.axi.suites.l2-mem-img.tlm
+>> [7] Task fw.proto.axi.suites.weave
+  I fw.proto.axi.suites.weave: SVUnit pass: 5 of 5 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.weave)
+<< [7] Task fw.proto.axi.suites.weave 3.41mS
+>> [7] Task fw.proto.axi.suites.xtor-run
+>> [8] Task fw.proto.axi.suites.rules-pins-run
+>> [9] Task fw.proto.axi.suites.bundle
+  I fw.proto.axi.suites.bundle: SVUnit pass: 5 of 5 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.bundle)
+<< [9] Task fw.proto.axi.suites.bundle 3.44mS
+>> [9] Task fw.proto.axi.suites.l1-run.xtor
+>> [10] Task fw.proto.axi.suites.rules-teeth-run.xtor
+<< [10] Task fw.proto.axi.suites.l2-img.xtor 103.14s
+>> [10] Task fw.proto.axi.suites.l2-run.xtor
+<< [10] Task fw.proto.axi.suites.xtor-run 102.90s
+>> [10] Task fw.proto.axi.suites.xtor
+  I fw.proto.axi.suites.xtor: SVUnit pass: 3 of 3 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.xtor)
+<< [10] Task fw.proto.axi.suites.xtor 5.48mS
+<< [9] Task fw.proto.axi.suites.rules-pins-run 102.92s
+>> [9] Task fw.proto.axi.suites.rules-pins
+  I fw.proto.axi.suites.rules-pins: SVUnit pass: 13 of 13 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.rules-pins)
+<< [9] Task fw.proto.axi.suites.rules-pins 5.04mS
+<< [8] Task fw.proto.axi.suites.l1-run.xtor 103.35s
+>> [8] Task fw.proto.axi.suites.l1.xtor_1
+  I fw.proto.axi.suites.l1.xtor_1: SVUnit pass: 15 of 15 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l1.xtor_1)
+<< [8] Task fw.proto.axi.suites.l1.xtor_1 4.71mS
+<< [7] Task fw.proto.axi.suites.rules-teeth-run.xtor 103.38s
+>> [7] Task fw.proto.axi.suites.rules-teeth.xtor_1
+  I fw.proto.axi.suites.rules-teeth.xtor_1: SVUnit pass: 17 of 17 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.rules-teeth.xtor_1)
+<< [7] Task fw.proto.axi.suites.rules-teeth.xtor_1 4.28mS
+<< [6] Task fw.proto.axi.suites.l2-mem-img.xtor 229.53s
+>> [6] Task fw.proto.axi.suites.l2-mem-run.xtor
+<< [6] Task fw.proto.axi.suites.l1-img.tlm 311.49s
+>> [6] Task fw.proto.axi.suites.l1-run.tlm
+<< [6] Task fw.proto.axi.suites.l2-run.xtor 210.22s
+>> [6] Task fw.proto.axi.suites.l2.xtor_1
+  I fw.proto.axi.suites.l2.xtor_1: SVUnit pass: 30 of 30 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l2.xtor_1)
+<< [6] Task fw.proto.axi.suites.l2.xtor_1 5.21mS
+<< [5] Task fw.proto.axi.suites.rules-teeth-img.tlm 380.70s
+>> [5] Task fw.proto.axi.suites.rules-teeth-run.tlm
+<< [5] Task fw.proto.axi.suites.l2-img.tlm 476.42s
+>> [5] Task fw.proto.axi.suites.l2-run.tlm
+<< [5] Task fw.proto.axi.suites.l2-mem-img.tlm 561.76s
+>> [5] Task fw.proto.axi.suites.l2-mem-run.tlm
+<< [5] Task fw.proto.axi.suites.l2-mem-run.xtor 333.57s
+>> [5] Task fw.proto.axi.suites.l2-mem.xtor_1
+  I fw.proto.axi.suites.l2-mem.xtor_1: SVUnit pass: 27 of 27 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l2-mem.xtor_1)
+<< [5] Task fw.proto.axi.suites.l2-mem.xtor_1 5.48mS
+<< [4] Task fw.proto.axi.suites.l1-run.tlm 251.48s
+>> [4] Task fw.proto.axi.suites.l1.tlm_0
+  I fw.proto.axi.suites.l1.tlm_0: SVUnit pass: 15 of 15 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l1.tlm_0)
+<< [4] Task fw.proto.axi.suites.l1.tlm_0 4.38mS
+<< [4] Task fw.proto.axi.suites.l1 4.23mS
+<< [3] Task fw.proto.axi.suites.rules-teeth-run.tlm 182.17s
+>> [3] Task fw.proto.axi.suites.rules-teeth.tlm_0
+  I fw.proto.axi.suites.rules-teeth.tlm_0: SVUnit pass: 17 of 17 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.rules-teeth.tlm_0)
+<< [3] Task fw.proto.axi.suites.rules-teeth.tlm_0 4.14mS
+<< [3] Task fw.proto.axi.suites.rules-teeth 3.88mS
+<< [2] Task fw.proto.axi.suites.l2-run.tlm 86.58s
+>> [2] Task fw.proto.axi.suites.l2.tlm_0
+  I fw.proto.axi.suites.l2.tlm_0: SVUnit pass: 30 of 30 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l2.tlm_0)
+<< [2] Task fw.proto.axi.suites.l2.tlm_0 5.16mS
+<< [2] Task fw.proto.axi.suites.l2 3.94mS
+<< [1] Task fw.proto.axi.suites.l2-mem-run.tlm 1.16s
+>> [1] Task fw.proto.axi.suites.l2-mem.tlm_0
+  I fw.proto.axi.suites.l2-mem.tlm_0: SVUnit pass: 27 of 27 tests 
+passing(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw
+.proto.axi.suites.l2-mem.tlm_0)
+<< [1] Task fw.proto.axi.suites.l2-mem.tlm_0 4.46mS
+<< [1] Task fw.proto.axi.suites.l2-mem 3.00mS
+>> [1] Task fw.proto.axi.tests
+  I fw.proto.axi.tests: Suite: 14/14 passed (0 failed, 0 
+errored)(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/f
+w.proto.axi.tests)
+  I fw.proto.axi.tests:   walltime  total=1478.30s  mean=105.59s  
+max=333.56s(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundi
+r/fw.proto.axi.tests)
+  I fw.proto.axi.tests:   cpu       total=2.96s  
+max=1.47s(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/
+fw.proto.axi.tests)
+  I fw.proto.axi.tests:   memory    peak-rss=20.90MB  
+sim-peak=21.00MB(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/
+rundir/fw.proto.axi.tests)
+  I fw.proto.axi.tests:   simtime   total=343ns  
+max=177ns(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/
+fw.proto.axi.tests)
+  I fw.proto.axi.tests:   slowest   l2_mem-xtor (333.56s), l1-tlm (251.47s), 
+l2-xtor 
+(210.22s)(/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/
+fw.proto.axi.tests)
+<< [1] Task fw.proto.axi.tests 74.84mS
+╭──────────────────────────── Tests (14/14 passed) ────────────────────────────╮
+│ all 14 passed                                                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261207-214650/results.json
