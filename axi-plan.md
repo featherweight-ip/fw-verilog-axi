@@ -44,7 +44,7 @@ AXI4-Stream kit (its step E2a).
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | done: K6a (§9 "K6a part 1/2"), K6b (fw-hdl b25016a), K6c (fw-hdl 155d28a), K6d triage (fw-hdl 52350f4, §9 "K6d") |
-| K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
+| K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | doing: K7a survey done (§9 "K7a"); K7b sim binds, K7c new IPs, K7d formal |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
 | D3 | Timing reports on more tops | done: fw-hdl 0007730; 8 tops with reports, axi_adapter/axi_dp_ram recorded reasons (§9) |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K7 (§4 "### K7"): bind the AXI4/Lite checkers on the `ip` benches (`axi_ram`, `axi_crossbar`), add `axil_ram` and `axi_register` wrapped IPs, then formal on the slices. K6 done: §9 "K6a part 1" .. "K6d".
+**Resume here:** K7b (§9 "K7a"): instantiate `axi4_checker` (COUNT_ONLY) on the DUT pins `u_sim.dut_core_*` in `tests/ip/axi_ram/axi_ram_tb.sv` and `axi_crossbar_tb.sv`, count failures into `errors`, run `dfm run -j 1 ip`. Then K7c (axi_register wrapped; axil_ram plain bench), K7d (formal on axi/axil_register).
 
 ## §1 Ground rules for the runner
 
@@ -813,3 +813,19 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
   `-k "cdc or cross_clock"`, `-k "regfile or vfifo"`); wb_dma and wb_conmax records
   byte-identical to pre-K6 (fw-hdl 0160cf5), so the acceptance ranking is unchanged; dataset
   re-run and explained in §9 K6a-K6c. Tests 233 pass, 1 skip (`logs/k6d-tests.log`). K6 done.
+
+### K7a (survey, no code change)
+- K7 split: K7a survey, K7b checkers on the `ip` benches, K7c new IPs, K7d formal.
+- `ip` benches: DUT pins are wires of the emitted top, `u_sim.dut_core_<port>_<field>`
+  (axi_ram port `s`; crossbar `s0,s1,m0,m1`). Today's protocol checks there are class-level
+  (`ip_axi_rules` on abstractor paths). K7b binds the pin checker by hierarchical connection in
+  `<ip>_tb.sv` with COUNT_ONLY and adds its counts to the bench's errors.
+- No AXI4-Lite transactor/abstractor exists in fw-proto-axi (K5a shipped core, checker and kit
+  only), so `axil_ram` cannot be a class-API wrapped IP as `docs/reference-ips.md` describes.
+  K7c gives it a plain SV bench (random Lite manager, reference memory, `axi4l_checker`);
+  a Lite transactor is out of scope. `axi_register` is wrapped like `axi_crossbar`.
+- Formal: `tests/formal/run_sby.sh` has a fixed file list; K7d adds its own script and
+  harnesses (`axi_register_fv.sv`, `axil_register_fv.sv`; s side ASSUME_MGR, m side ASSUME_SUB),
+  REG_TYPE via chparam, BMC + abc pdr, teeth as sed mutants of a copy of the verilog-axi RTL.
+  Detail: packet note `state/notes/k7a.md`.
+
