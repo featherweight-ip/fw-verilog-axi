@@ -43,7 +43,7 @@ AXI4-Stream kit (its step E2a).
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
-| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | in progress: K6a done (§9 "K6a part 1/2"); K6b done (`cdc_channel`, fw-hdl b25016a, §9 "K6b"); next K6c (`mmio_regfile` under rresp) |
+| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | in progress: K6a done (§9 "K6a part 1/2"); K6b done (`cdc_channel`, fw-hdl b25016a, §9 "K6b"); K6c done (fw-hdl 155d28a, §9 "K6c"); next K6d (triage) |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K6c (§4 "### K6" item 3): `mmio_regfile` no longer fires on a register loaded under a decode of a kit response field (`save_axi_rdata_reg` under `m_axi_rresp`). K6a, K6b done: §9 "K6a part 1", "K6a part 2", "K6b".
+**Resume here:** K6d (§4 "### K6" item 4): update `triage.yaml` for rows K6a-K6c made obsolete (list at the end of §9 "K6b" and "K6c"), then `fw-hdl-analyze dataset summary`. K6a-K6c done: §9 "K6a part 1", "K6a part 2", "K6b", "K6c".
 
 ## §1 Ground rules for the runner
 
@@ -760,3 +760,33 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
   4 `fixed_delay` negatives -> 2 `cdc_channel` positives (rd_inst, wr_inst). wb_dma ranking
   unchanged. fw-hdl b25016a.
 - Triage row `fixed_delay:axil_cdc.*_flag_reg` (fp) now matches nothing: update in K6d.
+
+### K6c (2026-12-08)
+
+- Mechanism: `mmio_regfile` removes from its address-port candidates every payload pin of a
+  spec-bus kit channel (axi4, axi4l, axi4s; `match_kits` info has `bus`) whose field is not
+  `addr` (`_not_addr_pins`). Generic `rv` payloads carry no field names and stay candidates
+  (so wb_dma/wb_conmax are untouched). An instance whose best decode was such a field either
+  loses the match or falls back to its next-best decode.
+- Tests: `test_mmio_regfile_needs_kit_address_field` (inline AXI-Lite manager decoding
+  `rresp`: no match, match again with the rule patched out; subordinate decoding `awaddr`:
+  still 4 regs), `test_axi_dma_rresp_decode_is_no_regfile` (axi_dma_rd, axi_cdma).
+- K6b bug found: `cdc_channel` took a stage's owner as `rpartition(".")`, so a synchronizer in
+  a generate block (`axi_vfifo.axi_ch[0]...`) raised KeyError. `dataset run` aborted at
+  axi_vfifo, so K6b's re-run never refreshed axi_vfifo and the tops after it. Fixed (longest
+  instance-path prefix); test `test_axi_vfifo_generate_block_synchronizers`.
+- Dataset re-run, all IPs both variants (`logs/k6c-dataset.log`, diff `logs/k6c-diff.log`):
+  wb_dma, wb_conmax unchanged (acceptance ranking unchanged). mmio_regfile changes:
+  - gone: axi_dma_rd (both; rresp), axi_cdma baseline (rresp), axi_ram/axi_ram_a8 baseline,
+    axil_ram, axil_ram_a8, axil_dp_ram (both; `mem` "decoded" by `wstrb`);
+  - axi_dma, _nolast, _unaligned: 2 -> 1 (rd_inst out_fifo_tdata/addr_reg gone;
+    wr_inst active_count_av_reg stays, a decode of the rv descriptor `tag`);
+  - re-anchored, same key: axi_cdma composed-guards (rresp/rdata -> rv
+    `s_axis_desc_write_addr`/`tag`, 33 -> 24 regs, no read mux), axi_ram composed-guards
+    (arsize -> araddr, read mux lost, score 0.018 -> 0.014).
+  - axi_vfifo (K6b fix): `fixed_delay` 5 -> 3, `cdc_channel` +1 (heads cfg_enable_reg,
+    sts_sync_flag_reg; channels m_axi.*, m_axis.t, s_axis.t).
+  Tests 233 pass, 1 skip. fw-hdl 155d28a.
+- For K6d: triage rows `mmio_regfile:axi_dma.axi_dma_rd_inst.out_fifo_tdata` and
+  `...axi_dma_rd_inst.addr_reg` now match nothing; `...axi_dma_wr_inst.active_count_av_reg`
+  stays fp; axi_vfifo `fixed_delay` rows may need review.
