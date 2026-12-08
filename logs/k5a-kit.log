@@ -1,0 +1,15 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+>> [1] Task fw.proto.axi.kit
+<< [1] Task fw.proto.axi.kit 92.67mS
+╭───────────────────── Task Summary (Total: 1 | Done: 1) ──────────────────────╮
+│ D fw.proto.axi.kit 92.67ms                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-142558/results.json

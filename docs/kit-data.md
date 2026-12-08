@@ -30,7 +30,7 @@ annotated checker statements and 8 rule classes. pyslang reads all of it from th
 | Facts | as code: checker statements (comments cite A3.1.2…A7.2) and rule classes | `fw_fact` on each checker statement, `fw_facts` on each rule class (§2.5) |
 | Payload groups (Q1/K6) | not in the core | reserved, decided in K6 |
 
-### 2.2 AXI4-Lite (no core yet; K5)
+### 2.2 AXI4-Lite (kit `axi4l`; core built in K5a, see axi-plan §9 "K5a")
 
 Same bundle shape as AXI4 with five `rv` channels. Fields: aw/ar `addr, prot`; w `data, strb`;
 b `resp`; r `data, resp`. No id, len, size, burst, lock, cache, qos, region, user, last.

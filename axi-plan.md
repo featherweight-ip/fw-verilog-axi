@@ -42,7 +42,7 @@ AXI4-Stream kit (its step E2a).
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | done: fw-hdl 4410156; axi_cdma 6 port channels, axi_dma 9 (2 desc typed, 2 status valid-only = partial); 49 fp `pin_interface` gone; 210 pass (§9) |
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
-| K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | todo |
+| K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | K5a done (fw-proto-axi 46f37a4); K5b, K5c todo |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K5 (§4 K5): AXI4-Lite core first (fw-proto-axi: defs pkg, types, bundle, annotations, `axil` kit via the K3 generator, checker reusing AXI4 rv/response rules).
+**Resume here:** K5b (§4 K5 item 2): AXI4-Stream core (`axi4s`), descriptor and checker in fw-proto-axi, as K5a did for Lite (§9 "K5a"). Then K5c: fw-hdl ships `axi4l`/`axi4s` kits and recognizes those ports; dataset re-run.
 
 ## §1 Ground rules for the runner
 
@@ -650,3 +650,20 @@ s_axi_arvalid, m_axi_rvalid) map one-to-one to aw w b ar r. Dataset re-run (both
 byte-identical (the dataset does not write contracts). 223 pass, 1 skip. Not fixed: in
 axi4.kit.json `b_match` and `b_after_write` share one stmt, because both annotate one assertion
 under one comment (axi4_checker.sv near `b_ok`); the generator has no per-fact stmt.
+
+### K5a (2026-12-08)
+
+fw-proto-axi 46f37a4. Kit name **`axi4l`** (K1 had left `axil4`/`axi4l` open; `axi4l` matches the
+`axi4` file prefix). Files: `src/core/fw_proto_axi4l_{defs,core}_pkg.sv`, `axi4l_{types,bundle}.svh`,
+`src/checker/axi4l_checker.sv`; dfm filesets `axi4l-defs`, `axi4l-core`, `axi4l-checker` (not woven:
+scope is analysis use). `dfm run kit` now writes `axi4.kit.json` and `axi4l.kit.json` (axi4 unchanged);
+`test_kit.py` parametrized per kit (36 tests pass).
+- Params: `ADDR_W`, `DATA_W` only (Lite has no user signals). Fields aw/ar `addr prot`, w `data strb`,
+  b `resp`, r `data resp`.
+- Facts (checker only, no rules package): `b_after_write` (aw,w,b, A3.3.1), `r_after_read` (ar,r, A3.3.1;
+  not `r_match`: no ID), `no_exokay` (b,r, B1.1.1). Dropped vs kit-data §2.2: `w_lanes` (strobes are the
+  full bus width in Lite; nothing to check beyond the pin width) and `one_beat` (structural: no
+  `last` field; no checker statement to carry it).
+- Checks run: verilator lint of checker and of core pkg (with fw_hdl_pkg, fw_proto_pkg), sv2v -DFORMAL,
+  schema validation in fw-hdl, sim with planted faults (`logs/k5a-axi4l-tb.sv`: good 0/0, faults s=2),
+  `dfm run kit`, `dfm run woven` still passes.
