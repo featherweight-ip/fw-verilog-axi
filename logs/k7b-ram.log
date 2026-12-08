@@ -1,0 +1,409 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+>> [1] Task fw.proto.axi.ip.axi-ram-tb
+<< [1] Task fw.proto.axi.ip.axi-ram-tb 4.97mS
+>> [1] Task fw.proto.axi.ip.axi-ram-gen
+>> [2] Task fw.proto.axi.ip.axi-ram-gen-neg
+<< [2] Task fw.proto.axi.ip.axi-ram-gen 7.53mS
+>> [2] Task fw.proto.axi.ip.axi-ram-emitted
+<< [2] Task fw.proto.axi.ip.axi-ram-emitted 1.20mS
+>> [2] Task fw.proto.axi.ip.axi-ram-img
+>> [3] Task fw.proto.axi.ip.axi-ram-netlist
+netlist: PASS (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.axi-ram-gen/ram_sys.sv matches /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_ram/ram_sys_ref.sv)
+<< [3] Task fw.proto.axi.ip.axi-ram-netlist 2.55mS
+<< [2] Task fw.proto.axi.ip.axi-ram-gen-neg 65.71mS
+>> [2] Task fw.proto.axi.ip.axi-ram-synth
+synth ram_sys: PASS (log /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.proto.axi.ip.axi-ram-synth/yosys.log)
+<< [2] Task fw.proto.axi.ip.axi-ram-synth 255.33s
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'awqos'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 
+'awregion'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'arqos'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 
+'arregion'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ASSIGN expects 64 bits 
+on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ASSIGN expects 64 bits 
+on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:18:11
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:19:11
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:20:11
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:149:48
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:150:48
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:151:45
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:152:46
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator LT expects 32 bits on 
+the LHS, but LHS's VARREF 's_axi_awsize' generates 3 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:202:48
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator COND expects 32 bits on 
+the Conditional True, but Conditional True's VARREF 's_axi_awsize' generates 3 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:202:69
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGN expects 3 bits on 
+the Assign RHS, but Assign RHS's COND generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:202:33
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator LT expects 32 bits on 
+the LHS, but LHS's VARREF 's_axi_arsize' generates 3 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:305:47
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator COND expects 32 bits on 
+the Conditional True, but Conditional True's VARREF 's_axi_arsize' generates 3 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:305:68
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGN expects 3 bits on 
+the Assign RHS, but Assign RHS's COND generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:305:32
+  W fw.proto.axi.ip.axi-ram-img: [CASEINCOMPLETE] Case values incompletely 
+covered (example pattern 0x3)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:194:5
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'awqos'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 
+'awregion'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'awuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'wuser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'buser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'arqos'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 
+'arregion'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'aruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [PINMISSING] Instance has missing pin: 'ruser'
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.pro
+to.axi.ip.axi-ram-gen/ram_top_sim.sv:118:102
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'count' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_cl
+ock_period_xtor_if.sv:32:31
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+edge_driver.svh:64:48
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ASSIGN expects 64 bits 
+on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_xtor_bridge.svh:58:9
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ASSIGN expects 64 bits 
+on the Assign RHS, but Assign RHS's VARREF 'n' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./fw_
+clock_period_xtor_bridge.svh:62:9
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator ADD expects 64 bits on 
+the RHS, but RHS's VARREF 'evals' generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./syn
+c/fw_sync_kernel.svh:203:21
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:18:11
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:19:11
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator METHODCALL 'param' 
+expects 64 bits on the Function Argument, but Function Argument's SEL generates 
+32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_
+ram/./axi_ram_rtl.svh:20:11
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:149:48
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:150:48
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:151:45
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits 
+on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:152:46
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator LT expects 32 bits on 
+the LHS, but LHS's VARREF 's_axi_awsize' generates 3 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:202:48
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator COND expects 32 bits on 
+the Conditional True, but Conditional True's VARREF 's_axi_awsize' generates 3 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:202:69
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGN expects 3 bits on 
+the Assign RHS, but Assign RHS's COND generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:202:33
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator LT expects 32 bits on 
+the LHS, but LHS's VARREF 's_axi_arsize' generates 3 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:305:47
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHEXPAND] Operator COND expects 32 bits on 
+the Conditional True, but Conditional True's VARREF 's_axi_arsize' generates 3 
+bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:305:68
+  W fw.proto.axi.ip.axi-ram-img: [WIDTHTRUNC] Operator ASSIGN expects 3 bits on 
+the Assign RHS, but Assign RHS's COND generates 32 bits.
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:305:32
+  W fw.proto.axi.ip.axi-ram-img: [CASEINCOMPLETE] Case values incompletely 
+covered (example pattern 0x3)
+    /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/../.
+./packages/verilog-axi/rtl/axi_ram.v:194:5
+<< [1] Task fw.proto.axi.ip.axi-ram-img 275.43s
+>> [1] Task fw.proto.axi.ip.axi-ram-run
+<< [1] Task fw.proto.axi.ip.axi-ram-run 35.23mS
+>> [1] Task fw.proto.axi.ip.axi-ram
+<< [1] Task fw.proto.axi.ip.axi-ram 0.69mS
+╭───── Task Summary (Total: 31 | Up-to-date: 22 | Done: 8 | Warnings: 1) ──────╮
+│ D fw.proto.axi.ip.axi-ram-tb 4.97ms                                          │
+│ D fw.proto.axi.ip.axi-ram-gen 7.53ms                                         │
+│ D fw.proto.axi.ip.axi-ram-gen-neg 65.71ms                                    │
+│ D fw.proto.axi.ip.axi-ram-emitted 1.20ms                                     │
+│ W fw.proto.axi.ip.axi-ram-img 275.43s                                        │
+│   W: [PINMISSING] Instance has missing pin: 'awqos'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awregion'                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'arqos'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'arregion'                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'count' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'n' generates 32 bits.                                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'evals' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./s… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 16 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 16 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 16 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 16 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHEXPAND] Operator LT expects 32 bits on the LHS, but LHS's VARREF  │
+│ 's_axi_awsize' generates 3 bits.                                             │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHEXPAND] Operator COND expects 32 bits on the Conditional True,    │
+│ but Conditional True's VARREF 's_axi_awsize' generates 3 bits.               │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGN expects 3 bits on the Assign RHS, but      │
+│ Assign RHS's COND generates 32 bits.                                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHEXPAND] Operator LT expects 32 bits on the LHS, but LHS's VARREF  │
+│ 's_axi_arsize' generates 3 bits.                                             │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHEXPAND] Operator COND expects 32 bits on the Conditional True,    │
+│ but Conditional True's VARREF 's_axi_arsize' generates 3 bits.               │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGN expects 3 bits on the Assign RHS, but      │
+│ Assign RHS's COND generates 32 bits.                                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [CASEINCOMPLETE] Case values incompletely covered (example pattern 0x3) │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [PINMISSING] Instance has missing pin: 'awqos'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awregion'                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'awuser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'wuser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'buser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'arqos'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'arregion'                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'aruser'                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [PINMISSING] Instance has missing pin: 'ruser'                          │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/rundir/fw.p… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'count' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/fw_… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'n' generates 32 bits.                                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ASSIGN expects 64 bits on the Assign RHS, but    │
+│ Assign RHS's VARREF 'n' generates 32 bits.                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./f… │
+│   W: [WIDTHEXPAND] Operator ADD expects 64 bits on the RHS, but RHS's VARREF │
+│ 'evals' generates 32 bits.                                                   │
+│ (/packets/featherweight-ip/fw-verilog-axi/env/proto/packages/fw-hdl/src/./s… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHEXPAND] Operator METHODCALL 'param' expects 64 bits on the        │
+│ Function Argument, but Function Argument's SEL generates 32 bits.            │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/ax… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 16 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 16 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 16 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGNW expects 14 bits on the Assign RHS, but    │
+│ Assign RHS's SHIFTR generates 16 bits.                                       │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHEXPAND] Operator LT expects 32 bits on the LHS, but LHS's VARREF  │
+│ 's_axi_awsize' generates 3 bits.                                             │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHEXPAND] Operator COND expects 32 bits on the Conditional True,    │
+│ but Conditional True's VARREF 's_axi_awsize' generates 3 bits.               │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGN expects 3 bits on the Assign RHS, but      │
+│ Assign RHS's COND generates 32 bits.                                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHEXPAND] Operator LT expects 32 bits on the LHS, but LHS's VARREF  │
+│ 's_axi_arsize' generates 3 bits.                                             │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHEXPAND] Operator COND expects 32 bits on the Conditional True,    │
+│ but Conditional True's VARREF 's_axi_arsize' generates 3 bits.               │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [WIDTHTRUNC] Operator ASSIGN expects 3 bits on the Assign RHS, but      │
+│ Assign RHS's COND generates 32 bits.                                         │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│   W: [CASEINCOMPLETE] Case values incompletely covered (example pattern 0x3) │
+│ (/packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/..… │
+│ D fw.proto.axi.ip.axi-ram-netlist 2.55ms                                     │
+│ D fw.proto.axi.ip.axi-ram-synth 255.33s                                      │
+│ D fw.proto.axi.ip.axi-ram-run 35.23ms                                        │
+│ D fw.proto.axi.ip.axi-ram 0.69ms                                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-145410/results.json

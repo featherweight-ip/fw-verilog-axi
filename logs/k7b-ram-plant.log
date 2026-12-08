@@ -1,0 +1,18 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+[tb] error: read @1626 id 1d beat 0 lane 3: 56, expected 57
+[tb] error: read @1626 id 1d beat 1 lane 3: 56, expected 57
+[tb] error: read @1624 id 5 beat 0 lane 3: 56, expected 57
+[axi_ram] rules on dut.s_abs: 0 failures, 461 rule instances
+[axi_ram] pin checker: 1465 manager-side, 1482 subordinate-side failures
+[axi_ram] checks=161 errors=2950 r_beats=697 r_stalls=2541 b_stalls=0
+[46045000] %Fatal: axi_ram_tb.sv:77: Assertion failed in axi_ram_tb.unnamedblk1: [axi_ram] FAIL (2950 errors)
+%Error: /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_ram/axi_ram_tb.sv:77: Verilog $stop
+Aborting...

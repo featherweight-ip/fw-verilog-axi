@@ -1,0 +1,32 @@
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/xlsynth/xlsynth/export.envrc
+[mdirenv: loading /packets/featherweight-ip/fw-verilog-axi/env/proto/packages/python/python/export.envrc
+Addressing configuration for axi_crossbar_addr instance axi_crossbar_tb.u_sim.u_dut_core.xbar.axi_crossbar_rd_inst.s_ifaces[1].addr_inst
+ 0 ( 0): 0000 / 15 -- 0000-7fff
+ 1 ( 0): 8000 / 15 -- 8000-ffff
+Addressing configuration for axi_crossbar_addr instance axi_crossbar_tb.u_sim.u_dut_core.xbar.axi_crossbar_rd_inst.s_ifaces[0].addr_inst
+ 0 ( 0): 0000 / 15 -- 0000-7fff
+ 1 ( 0): 8000 / 15 -- 8000-ffff
+Addressing configuration for axi_crossbar_addr instance axi_crossbar_tb.u_sim.u_dut_core.xbar.axi_crossbar_wr_inst.s_ifaces[1].addr_inst
+ 0 ( 0): 0000 / 15 -- 0000-7fff
+ 1 ( 0): 8000 / 15 -- 8000-ffff
+Addressing configuration for axi_crossbar_addr instance axi_crossbar_tb.u_sim.u_dut_core.xbar.axi_crossbar_wr_inst.s_ifaces[0].addr_inst
+ 0 ( 0): 0000 / 15 -- 0000-7fff
+ 1 ( 0): 8000 / 15 -- 8000-ffff
+[tb0] error: read @1dec id 0 beat 1 lane 3: 26, expected 27
+[tb1] error: read @217b id 0 beat 0 lane 3: cd, expected cc
+[axi_crossbar] pin checkers (mgr/sub failures): s0 2514/13 s1 7285/187 m0 30/75 m1 68/216
+[axi_crossbar] rules on dut.s0_abs: 0 failures, 371 rule instances
+[axi_crossbar] rules on dut.s1_abs: 0 failures, 380 rule instances
+[axi_crossbar] rules on dut.m0_abs: 0 failures, 334 rule instances
+[axi_crossbar] rules on dut.m1_abs: 0 failures, 480 rule instances
+[axi_crossbar] checks=322 errors=10390 out_of_order=13 mem0=82/42 mem1=80/120
+[136425000] %Fatal: axi_crossbar_tb.sv:103: Assertion failed in axi_crossbar_tb.unnamedblk2: [axi_crossbar] FAIL (10390 errors)
+%Error: /packets/featherweight-ip/fw-verilog-axi/packages/fw-proto-axi/tests/ip/axi_crossbar/axi_crossbar_tb.sv:103: Verilog $stop
+Aborting...
