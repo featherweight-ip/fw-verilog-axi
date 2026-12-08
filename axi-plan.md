@@ -38,7 +38,7 @@ AXI4-Stream kit (its step E2a).
 |---|---|---|
 | A0 | Environment: `ivpm update -d dev`, editable installs, branches, baselines | done: analysis 202 pass/1 skip; fw-proto-axi `tests` 14/14, `ip` 1/1, `fv-prove` 1/1 (§9) |
 | A1 | Reproduce the analysis baseline on the pinned reference (dataset records identical) | done: 30/30 records (15 tops x baseline, composed-guards) byte-identical (§9) |
-| K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | todo |
+| K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | waiting for owner: `docs/kit-data.md` written; draft `kit.schema.json` in fw-hdl 0679758 (§9) |
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | todo |
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; `kit` weaver emits the descriptor | todo (after K1 sign-off) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | todo |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K1 (inventory, owner checkpoint) or K2 / D1 (no sign-off needed). Next runner step picks K2 or D1 while K1 waits.
+**Resume here:** K2 (generic `rv` kit on the draft schema, see `docs/kit-data.md` §2.4, §6), then D1–D3. K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
 
 ## §1 Ground rules for the runner
 
@@ -491,3 +491,14 @@ attribution (follow-ups 1 and 2).
   needed here. Logs `logs/a1-dataset-{baseline,composed-guards}.log`.
   - direnv approvals (`.envrc`, `env/proto/.envrc`) were found revoked at the start of the step;
     run `direnv allow . env/proto` first each step.
+- 2026-12-08 (K1, waiting for owner): `docs/kit-data.md` written: inventory for AXI4, AXI4-Lite,
+  AXI4-Stream, rv; new annotations `fw_pin_fmt`, `fw_fact`/`fw_channels`/`fw_spec`/`fw_binds`/
+  `fw_fact_kind` (defined on checker statements), `fw_facts` (rule classes); 10 AXI4 facts + 4 rv
+  family facts; Q2 proposal (kit fact `by: protocol:<kit>#<id>` + `kit_rev`, `_check_by` stays
+  designer-only, new `kit_fact()` in K4, no new label value).
+  - Draft `schemas/kit.schema.json` + `tests/fixtures/interfaces/axi4.kit.json` in fw-hdl
+    (0679758); analysis tests 205 pass, 1 skip (`logs/k1-analysis-tests.log`).
+  - pyslang check (`logs/k1-pyslang.py`/`.log`): fw-hdl legacy + fw_proto + AXI4 core parse in
+    0.02 s, 0 errors with the fw-hdl `src/*_if.sv` files added; syntax walk finds all attributes.
+    Recommendation: keep descriptor files, generate them with a pyslang walk instead of an SV weaver.
+  - Found: `axi4_rule_w_lanes` cites A3.4.3, the checker A3.4.4 for the same rule (fix in K3).
