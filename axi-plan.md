@@ -48,7 +48,7 @@ AXI4-Stream kit (its step E2a).
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
 | D3 | Timing reports on more tops | done: fw-hdl 0007730; 8 tops with reports, axi_adapter/axi_dp_ram recorded reasons (§9) |
-| D4 | Before/after: re-run the dataset with the kits; measured version of the "What this would have changed" table | todo |
+| D4 | Before/after: re-run the dataset with the kits; measured version of the "What this would have changed" table | done (fw-hdl 3096fd5) |
 | X1 | Write-up, doc updates in fw-hdl-analysis and fw-proto-axi, hand-back | todo |
 
 State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <why>`.
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** D4 (§4 "D4 Before and after"): re-run every verilog-axi top with the kits, `dataset summary`, write `docs/kit-results.md`. Carry the K7 findings into it (§9 "K7c": axil_ram answers in the handshake cycle; §9 "K7d": verilog-axi's sync reset keeps VALID high in the first reset cycle).
+**Resume here:** X1 (§4 "X1 Write-up and hand-back"): fw-hdl docs (verilog-axi.md kits section -> docs/kit-results.md, dataset README), fw-proto-axi docs (overview.md, writing-a-protocol-package.md "Kit descriptor"), final status + commits per repo here, then needs-input for review.
 
 ## §1 Ground rules for the runner
 
@@ -884,3 +884,15 @@ is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
   are checked); m-side checker MAX_OUT 4 vs 2 on s (the AW register holds back up to two AWs, so more
   W bursts run ahead on m). No data-integrity scoreboard: payload is only checked by the protocol rules.
 - axil_register does not answer early (unlike axil_ram): it only forwards, so b_after_write holds.
+
+### D4 (done)
+- Dataset re-run, all IPs both variants (`logs/d4-run.log`, 0 Traceback): byte-identical to the
+  committed records (fw-hdl 52350f4). "Before" = records at fw-hdl a165d17 (last commit
+  without kits, 15 tops). Compare: from packages/fw-hdl `python3 ../../logs/d4-compare.py
+  [baseline|composed-guards]` (`logs/d4-compare-{baseline,cg}.log`).
+- Measured: pin_interface 52 (11 tops) -> 0; axi_dma boundaries 4 -> 15 (11 kit), axi_cdma 0 -> 7;
+  axi_dma fifo 9 -> 2; axi_register stages 20+5 -> 3+2, axi_crossbar 80+20 -> 12+8; axil_cdc
+  4 fixed_delay -> 2 cdc_channel; axi_dma recurrence 82 and worst-slack tie 42 unchanged.
+- Record `boundaries` counts kit channels under the structural label `unknown` (kit typing not
+  in the record).
+- `docs/kit-results.md` (fw-hdl 3096fd5): the table measured, what the kits did not fix, K7 findings.

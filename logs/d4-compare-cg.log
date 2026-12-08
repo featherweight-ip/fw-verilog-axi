@@ -1,0 +1,60 @@
+axi_adapter
+  boundaries {'unknown': 4} -> {'unknown': 14}
+  recurrence 0 -> 0  worst-slack tie 0 -> 0
+  changed {'pin_interface': (2, 0)}
+axi_cdma
+  boundaries {} -> {'unknown': 7}
+  recurrence 51 -> 51  worst-slack tie 0 -> 49
+  changed {'fifo': (3, 1)}
+axi_crossbar
+  boundaries {'handshake-shaped': 4, 'unknown': 336} -> {'handshake-shaped': 4, 'unknown': 346}
+  recurrence 236 -> 236  worst-slack tie 0 -> 32
+  changed {'handshake_register': (80, 12), 'pin_interface': (16, 0), 'skid_buffer': (20, 8)}
+axi_dma
+  boundaries {'unknown': 4} -> {'unknown': 15}
+  recurrence 82 -> 82  worst-slack tie 42 -> 42
+  changed {'fifo': (9, 2), 'mmio_regfile': (2, 1), 'pin_interface': (2, 0)}
+axi_dp_ram
+  boundaries {'unknown': 4} -> {'unknown': 14}
+  recurrence 69 -> 69  worst-slack tie 0 -> 0
+  changed {'pin_interface': (4, 0)}
+axi_fifo
+  boundaries {'handshake-shaped': 1, 'unknown': 3} -> {'handshake-shaped': 1, 'unknown': 13}
+  recurrence 8 -> 8  worst-slack tie 0 -> 2
+  changed {'pin_interface': (2, 0)}
+axi_interconnect
+  boundaries {'unknown': 1} -> {'unknown': 11}
+  recurrence 29 -> 29  worst-slack tie 0 -> 0
+  changed {}
+axi_ram
+  boundaries {} -> {'unknown': 5}
+  recurrence 11 -> 11  worst-slack tie 0 -> 0
+  changed {}
+axi_register
+  boundaries {'unknown': 4} -> {'unknown': 14}
+  recurrence 3 -> 3  worst-slack tie 0 -> 0
+  changed {'handshake_register': (20, 3), 'pin_interface': (2, 0), 'skid_buffer': (5, 2)}
+axi_vfifo_raw
+  boundaries {'unknown': 6} -> {'unknown': 14}
+  recurrence 28 -> 28  worst-slack tie 0 -> 0
+  changed {'pin_interface': (2, 0)}
+axil_cdc
+  boundaries {'unknown': 4} -> {'unknown': 14}
+  recurrence 0 -> 0  worst-slack tie 0 -> 0
+  changed {'cdc_channel': (0, 2), 'fixed_delay': (4, 0), 'pin_interface': (2, 0)}
+axil_crossbar
+  boundaries {'handshake-shaped': 4, 'unknown': 220} -> {'handshake-shaped': 4, 'unknown': 230}
+  recurrence 196 -> 196  worst-slack tie 0 -> 0
+  changed {'fifo': (16, 8), 'handshake_register': (20, 12), 'pin_interface': (16, 0), 'skid_buffer': (16, 8)}
+axil_interconnect
+  boundaries {'unknown': 1} -> {'unknown': 11}
+  recurrence 19 -> 19  worst-slack tie 0 -> 0
+  changed {}
+axil_reg_if
+  boundaries {'unknown': 4} -> {'unknown': 9}
+  recurrence 14 -> 14  worst-slack tie 0 -> 8
+  changed {'pin_interface': (2, 0)}
+axil_register
+  boundaries {'unknown': 4} -> {'unknown': 14}
+  recurrence 5 -> 5  worst-slack tie 0 -> 0
+  changed {'handshake_register': (9, 5), 'pin_interface': (2, 0)}
