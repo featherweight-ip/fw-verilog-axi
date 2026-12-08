@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** D2 (survey the remaining tops, then parameter variants), then D3. K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
+**Resume here:** D2b (parameter variants: ip.yaml entries need a distinct record name), then D3. K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
 
 ## §1 Ground rules for the runner
 
@@ -535,4 +535,17 @@ attribution (follow-ups 1 and 2).
   axi_fifo_wr/rd); axi_ram and axi_vfifo_raw get no fifo/ram match either; axi_adapter has no
   matches (does not elaborate, owner follow-up 5).
 - Summary: recurrence precision 22% labelled (26 tp / 8 noise / 82 fp). Tests 210 pass, 1 skip.
+
+### D2a (done)
+
+- All 20 tops of §4 D2.1 added to `ip.yaml` and surveyed in both variants: no survey failures
+  (fw-hdl 218ec73; log `logs/d2-survey.log`). New records are unlabelled.
+- Notes: `axi_axil_adapter` and `axil_adapter` elaborate (43/25 regs) but match nothing.
+  verilog-axi's own `arbiter` (default PORTS=4, ARB_TYPE_ROUND_ROBIN=0: priority) gets no
+  `arbiter` match, only width_conv x2 + replicated_logic; `priority_encoder` gets width_conv.
+  `axi_fifo_rd`/`_wr` get only recurrences (fifo pattern misses them, as in D1).
+- D2b blocker found: ip.yaml supports per-top `params` (-G), but records are written to
+  `<top>@<variant>.json` (`dataset.run`, near `p = ds / "ips" ...`), so two entries of one top
+  overwrite each other. Needs an optional per-entry `name:` (record file + record `top` key
+  for the summary) - a small tested tool change.
 
