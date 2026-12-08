@@ -39,7 +39,7 @@ AXI4-Stream kit (its step E2a).
 | A0 | Environment: `ivpm update -d dev`, editable installs, branches, baselines | done: analysis 202 pass/1 skip; fw-proto-axi `tests` 14/14, `ip` 1/1, `fv-prove` 1/1 (§9) |
 | A1 | Reproduce the analysis baseline on the pinned reference (dataset records identical) | done: 30/30 records (15 tops x baseline, composed-guards) byte-identical (§9) |
 | K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | waiting for owner: `docs/kit-data.md` written; draft `kit.schema.json` in fw-hdl 0679758 (§9) |
-| K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | todo |
+| K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | done: fw-hdl 4410156; axi_cdma 6 port channels, axi_dma 9 (2 desc typed, 2 status valid-only = partial); 49 fp `pin_interface` gone; 210 pass (§9) |
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; `kit` weaver emits the descriptor | todo (after K1 sign-off) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | todo |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | todo |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K2 (generic `rv` kit on the draft schema, see `docs/kit-data.md` §2.4, §6), then D1–D3. K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
+**Resume here:** D1 (triage the 15 tops; drop the now-unmatched `pin_interface:.*axi*` rule), then D2, D3. K1 waits for owner sign-off; ask it once K2 and D1–D3 are done or blocked.
 
 ## §1 Ground rules for the runner
 
@@ -502,3 +502,21 @@ attribution (follow-ups 1 and 2).
     0.02 s, 0 errors with the fw-hdl `src/*_if.sv` files added; syntax walk finds all attributes.
     Recommendation: keep descriptor files, generate them with a pyslang walk instead of an SV weaver.
   - Found: `axi4_rule_w_lanes` cites A3.4.3, the checker A3.4.4 for the same rule (fix in K3).
+- 2026-12-08 (K2, done): fw-hdl 4410156. `kits/rv.kit.json` (hand-written, no `source`: derive
+  from fw-hdl std `fw_rv_*` later), `kits.load_kit`/`match_ports` (prefix = name minus
+  `valid`/`ready`; payload = longest prefix; partial: valid w/o ready, ready w/o valid, same
+  direction), `rank.boundaries.kit_boundaries` (id `.:<prefix>`, producer = consumer = top,
+  `kind: channel`, `kit: {kit, channel, role, dir, facts[by: protocol:rv]}`, evidence
+  `{kind: kit}`, label from structure = `unknown`). Kit facts are in report.json only, not in
+  contract.yaml (Q2 not signed off). `pin_interface` skips kit ports; `score._label` ignores
+  port channels (first run without it dropped flat-top recurrence scores 0.18 -> 0.144).
+  - Dataset diff (both variants, `logs/k2-diff.py`): each top gains its port channels as
+    `unknown` boundaries (axi_cdma 0 -> 6, axi_ram 0 -> 5, AXI4 tops +10/+5); the 49
+    `pin_interface` matches on verilog-axi (all seed-triaged fp) are gone; no other match, score
+    or rank changes. Summary: `pin_interface` precision 20% -> 100%; triage rule
+    `pin_interface:.*axi*` now matches nothing (D1 to drop). wb_dma ranking/acceptance unchanged.
+  - Not met as written: axi_dma's 2 `*_desc_status_*` channels have `valid` but no `ready` in
+    the RTL; reported as partial ("valid without ready"), not typed. A valid-only rv variant
+    (sink always ready) is an owner question, asked with the K1 sign-off.
+  - Partial matches come from `match_ports` but are not yet written to report.json (needs a
+    report.schema change; do in K4 with the AXI4 kit).
