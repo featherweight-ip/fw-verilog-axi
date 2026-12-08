@@ -41,7 +41,7 @@ AXI4-Stream kit (its step E2a).
 | K1 | Kit data inventory: what the analysis needs, and where the SV core already holds it; annotation set and descriptor schema **[owner checkpoint]** | done: signed off 2026-12-08 (§6 #4-7); valid-only rv variant fw-hdl 4c97509 |
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | done: fw-hdl 4410156; axi_cdma 6 port channels, axi_dma 9 (2 desc typed, 2 status valid-only = partial); 49 fp `pin_interface` gone; 210 pass (§9) |
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
-| K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | todo |
+| K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | in progress: part 1 (buses -> channel boundaries) fw-hdl 0d2096f; part 2 contracts todo |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | todo |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K3 done. K4 (§4 K4): load the generated `axi4.kit.json` in fw-hdl-analysis, split AXI4 buses into channels.
+**Resume here:** K4 part 2 (§4 K4 steps 4-5, docs/kit-data.md §6): kit facts pre-confirmed in contracts (schema `oneOf`, `confirm.kit_fact`, `kit_rev`), and the axi_register slice-stage -> channel check.
 
 ## §1 Ground rules for the runner
 
@@ -616,3 +616,19 @@ Baselines (env/proto): `fv-prove` pass, `tests` 14/14, `ip` 62 tasks no failure
 (logs/k3-*.log). `ip` shows 6 warning tasks vs 3 at A0: the 3 `*-gen-img` builds were cached in
 the A0 run; their warnings are Verilator WIDTHEXPAND in generated code, not from the annotations.
 Not annotated: the rv_hold rule class (its facts come from the rv kit via `inherits`).
+
+### K4 part 1 (2026-12-08)
+fw-hdl 0d2096f. `kits/axi4.kit.json` shipped (copy of the generated fixture; a test checks they are
+equal; no IVPM lookup). `kits.match_bus(ports, kit)`: rv channels (base kit `inherits[0]`) with
+prefix `<bus><ch>` group into a `KitBus`; role from the fwd valid direction (`mgr` drives it), rev
+channels must be opposite; required fields must be present, absent optional ones are listed
+(`aw.qos`). A bus needs a whole write group (aw w b) or read group (ar r), so half buses
+(axi_dma_rd, axi_fifo_wr, ...) count. `kit_boundaries` matches axi4 before rv: ids `.:<bus>.<ch>`,
+`kit.bus`, facts = rv facts + axi4 facts naming the channel (cross-channel ones list `channels`,
+the group on the bus); fact `by` is now `protocol:<kit>#<id>` (Q2 form) for rv too. Report only.
+Dataset re-run (both variants): records and summary byte-identical, because records count
+boundaries by label and each AXI4 channel replaces the rv channel K2 found on the same pins.
+Per-top buses (`logs/k4-buses.py` -> `logs/k4-buses.log`): every axi_* top with an AXI port gets
+its buses (crossbar/interconnect/adapter/fifo/register: s_axi sub + m_axi mgr; dma/cdma/vfifo:
+m_axi mgr; axi_dp_ram: s_axi_a + s_axi_b); axil_* stay rv channels (K5). The crossbar's packed
+multi-port `s_axi_*` is one bus. 218 pass, 1 skip.
