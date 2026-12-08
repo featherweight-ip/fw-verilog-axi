@@ -43,7 +43,7 @@ AXI4-Stream kit (its step E2a).
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
 | K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | done: K5a (fw-proto-axi 46f37a4), K5b (39cf06e), K5c (fw-hdl 0160cf5) |
-| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
+| K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | in progress: K6a part 1 (stage folding) fw-hdl 0a34b0c; next K6a part 2 (FIFO folding) |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
 | D2 | Survey the remaining tops; parameter variants of the slices | done: D2a fw-hdl 218ec73 (20 tops); D2b fw-hdl 222b26a (per-entry `name:`, 8 param entries, `test_repo_register_slices`; 213 pass) (§9) |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K6 (§4 "### K6 Kit-driven corrections"): start with item 1, payload grouping (fold `handshake_register`/FIFO matches whose registers all belong to one kit channel). K5 done: §9 "K5a", "K5b", "K5c".
+**Resume here:** K6a part 2 (§4 "### K6" item 1, FIFO half): fold `fifo` matches of one kit channel (`axi_dma_rd` output FIFO: 6 -> 1). Part 1 (register-slice stages) done: §9 "K6a part 1".
 
 ## §1 Ground rules for the runner
 
@@ -703,3 +703,22 @@ tops are axi4l only; axi_axil_adapter 5 axi4 + 5 axi4l; axi4s channels on axi_dm
 (2), vfifo_enc/dec; axi_dma = 11 typed channels (5 axi4, 2 axi4s, 4 rv). Per top, axi4 count and total
 channel count unchanged on all 35 tops. Dataset records unchanged (they count boundaries, and each channel
 is still one boundary). Tests 226 pass, 1 skip (`test_kits.py` 15).
+
+### K6a part 1 (2026-12-08)
+
+- fw-hdl 0a34b0c. `kits.match_kits(ports)`: every kit channel at any module's ports (same
+  kit order and taken-pin rule as before); `kit_boundaries` now calls it (no output change).
+- `handshake_register.fold`: stages of one instance sharing (v_in r_in v_out r_out) fold into
+  one match when both valids are kit channel valids at the instance's ports and every d_in/d_out
+  is that channel's payload. Folded params add `fields`, `kit_in`, `kit_out` (e.g.
+  `axi4:s_axi.aw`), `width` is summed; signals/evidence list every field. Unfolded stages are
+  byte-identical to before. `skid_buffer` folds the same way. `stages()` itself is unchanged
+  (cross_boundary_waste and findings still see per-field stages).
+- Test `test_axi_register_stages_fold_per_channel`: axi_register 25 stage matches -> 5 (AW: 9 fields -> 1).
+- Dataset re-run, all IPs both variants: wb_dma, wb_conmax unchanged (acceptance ranking unchanged);
+  16 verilog-axi records change, only by folding (`logs/k6a-diff.log`): axi_register 20+5 -> 3+2,
+  _t1 25 -> 5, _t2 skid 25 -> 5; axil_register(_t1) 9 -> 5, _t2 skid 9 -> 5; axi_crossbar
+  80+20 -> 12+8; axil_crossbar 20+16 -> 12+8. `slack_histogram` findings (one per positive
+  candidate on a critical path) fold with them: axi_register_t2 9 -> 1, axil_register_t2 2 -> 1.
+  Rerun is byte-identical. Tests 227 pass, 1 skip.
+
