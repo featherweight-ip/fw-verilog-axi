@@ -42,7 +42,7 @@ AXI4-Stream kit (its step E2a).
 | K2 | Generic valid/ready kit in fw-hdl-analysis: loader, port recognition, per-channel boundaries | done: fw-hdl 4410156; axi_cdma 6 port channels, axi_dma 9 (2 desc typed, 2 status valid-only = partial); 49 fp `pin_interface` gone; 210 pass (§9) |
 | K3 | fw-proto-axi: annotations on the AXI4 core and rules; pyslang generator emits the descriptor | done: fw-proto-axi cdcc27b, 0e681af (`dfm run kit`, golden test); fw-hdl f4739f2 fixture generated, schema-valid; baselines pass (§9) |
 | K4 | fw-hdl-analysis: AXI4 descriptor loaded; buses split into channels; spec facts in contracts | done: fw-hdl 0d2096f (buses -> channel boundaries), 7463d79 (kit facts in contracts) |
-| K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | K5a done (fw-proto-axi 46f37a4); K5b, K5c todo |
+| K5 | fw-proto-axi: AXI4-Lite and AXI4-Stream cores, descriptors and checkers | K5a done (fw-proto-axi 46f37a4); K5b done (39cf06e); K5c todo |
 | K6 | Kit-driven corrections: payload grouping, `pin_interface`, `axil_cdc`, `mmio_regfile` | todo |
 | K7 | Kit SVA against the reference RTL (simulation, plus formal on the slices) | todo |
 | D1 | Triage the 15 surveyed tops (`triage.yaml`) | done |
@@ -56,7 +56,7 @@ State values: `todo`, `doing`, `done: <evidence>`, `blocked: <why>`, `skipped: <
 Order: A0 → A1. Then K1, K2 and D1–D3 can run in any order. K1 stops for the owner, and
 K3–K7 wait on its sign-off; work on K2 and D1–D3 meanwhile. Then K4 → K5 → K6 → K7 → D4 → X1.
 
-**Resume here:** K5b (§4 K5 item 2): AXI4-Stream core (`axi4s`), descriptor and checker in fw-proto-axi, as K5a did for Lite (§9 "K5a"). Then K5c: fw-hdl ships `axi4l`/`axi4s` kits and recognizes those ports; dataset re-run.
+**Resume here:** K5c (§4 K5 item 4): fw-hdl ships the `axi4l` and `axi4s` kits (copies of the fw-proto-axi goldens) in `analysis/src/fw/hdl/analysis/kits/`, recognizes AXI4-Lite and AXI4-Stream ports (axil_* tops, axi_dma's two streams); dataset re-run. §9 "K5a", "K5b".
 
 ## §1 Ground rules for the runner
 
@@ -667,3 +667,23 @@ scope is analysis use). `dfm run kit` now writes `axi4.kit.json` and `axi4l.kit.
 - Checks run: verilator lint of checker and of core pkg (with fw_hdl_pkg, fw_proto_pkg), sv2v -DFORMAL,
   schema validation in fw-hdl, sim with planted faults (`logs/k5a-axi4l-tb.sv`: good 0/0, faults s=2),
   `dfm run kit`, `dfm run woven` still passes.
+
+### K5b (2026-12-08)
+
+fw-proto-axi 39cf06e. Kit **`axi4s`**, roles `transmitter,receiver` (the AXI4-Stream spec terms,
+IHI0051A; not mgr/sub). Files: `src/core/fw_proto_axi4s_{defs,core}_pkg.sv`, `axi4s_{types,bundle}.svh`,
+`src/checker/axi4s_checker.sv`; filesets `axi4s-{defs,core,checker}` (not woven); kit task and
+`test_kit.py` list it (36 pass).
+- Params: `DATA_W ID_W DEST_W USER_W` (0 = absent) and `HAS_KEEP HAS_STRB HAS_LAST HAS_READY`.
+  One `fwd` rv channel `t`, fields `data strb keep last id dest user`, all `fw_opt`. TREADY is not a field:
+  its absence is the fact `ready_optional`.
+- Bundle typedef is `ty`, not `t` (the channel is `t`). Generator gotcha: a trailing `//` comment on the
+  line before a `fw_fwd` member becomes that member's leading trivia and breaks its regex; put comments
+  on their own line above.
+- Facts: `keep_strb` (transmitter, IHI0051A 2.4.3: `(tstrb & ~tkeep) == 0` when both present),
+  `ready_optional` (receiver, permission, 3.1.5: with HAS_READY=0 the tied-off tready must be 1).
+  Dropped `packet_last`: no checkable statement (a consumer may ignore TLAST). Reset rule cites
+  A3.1.2 (stream reset section number not checked).
+- Checks run: verilator lint (checker; core pkg with fw_hdl_pkg/fw_proto_pkg), sv2v -DFORMAL, fw-hdl
+  schema validation, sim with planted faults (`logs/k5b-axi4s-tb.sv`: reset, keep_strb, hold, no-TREADY
+  all counted as expected), `dfm run kit` (3 kits), `dfm run woven` passes.

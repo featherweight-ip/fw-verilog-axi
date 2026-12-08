@@ -1,0 +1,6 @@
+>> [1] Task fw.proto.axi.kit
+<< [1] Task fw.proto.axi.kit 139.82mS
+╭───────────────────── Task Summary (Total: 1 | Done: 1) ──────────────────────╮
+│ D fw.proto.axi.kit 139.82ms                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Results: rundir/out/20261208-142852/results.json

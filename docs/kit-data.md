@@ -40,7 +40,7 @@ every handshake is a whole transfer). Facts that do not apply: `burst_legal`, `e
 `w_burst_len`, `r_burst_len`, `exokay_excl`, ID parts of `b_match`/`r_match` (in order, one ID).
 `fw_pin_fmt = "{ch}{field}"` as AXI4. Everything is carried the same way as AXI4.
 
-### 2.3 AXI4-Stream (no core yet; K5)
+### 2.3 AXI4-Stream (core `axi4s`, K5b; `packet_last` dropped, see axi-plan §9 "K5b")
 
 One `fwd` channel named `t`; pins `tvalid tready tdata tstrb tkeep tlast tid tdest tuser`.
 Optional: all but `tvalid` (and `tready`, which may be absent: then always ready, a fact
